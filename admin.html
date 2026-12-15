@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Ledger & Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="loginSection" class="container form-box">
+    <h2>Owner Login</h2>
+    <form id="loginForm">
+      <input type="email" id="adminEmail" placeholder="Email" required>
+      <input type="password" id="adminPassword" placeholder="Password" required>
+      <button type="submit">Unlock Ledger</button>
+    </form>
+  </div>
+
+  <!-- Private Dashboard (Hidden until logged in) -->
+  <div id="dashboardSection" class="container" style="display: none;">
+    <header>
+      <h1>Business Ledger & Orders</h1>
+      <button id="logoutBtn">Logout</button>
+    </header>
+
+    <!-- Financial Summary -->
+    <div class="grid">
+      <div class="card"><h3>Total Income</h3><p id="totalIncome">₦0</p></div>
+      <div class="card"><h3>Total Expenses</h3><p id="totalExpense">₦0</p></div>
+      <div class="card"><h3>Net Profit</h3><p id="netProfit">₦0</p></div>
+    </div>
+
+    <!-- Add Ledger Entry (Income or Expense) -->
+    <div class="form-box">
+      <h3>Record Money In / Out</h3>
+      <form id="ledgerForm">
+        <select id="entryType">
+          <option value="income">Income (+)</option>
+          <option value="expense">Expense (-)</option>
+        </select>
+        <input type="text" id="entryDesc" placeholder="Description (e.g. Bought crystals, Sold bracelet)" required>
+        <input type="number" id="entryAmount" placeholder="Amount (₦)" required>
+        <button type="submit">Save to Ledger</button>
+      </form>
+    </div>
+
+    <!-- Ledger History Table -->
+    <h3>Accounting Ledger</h3>
+    <table>
+      <thead>
+        <tr><th>Type</th><th>Description</th><th>Amount</th></tr>
+      </thead>
+      <tbody id="ledgerTable"></tbody>
+    </table>
+
+    <!-- Incoming Orders -->
+    <h3>Customer Orders</h3>
+    <ul id="ordersList"></ul>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

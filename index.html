@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Handcrafted Beadwork</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>✨ Ogori's beadmade ✨</h1>
+    <nav>
+      <a href="#shop">Shop</a>
+      <a href="#book">Custom Booking</a>
+      <a href="admin.html">Owner Login</a>
+    </nav>
+  </header>
+
+  <!-- Product Gallery -->
+  <section id="shop" class="container">
+    <h2>Available Pieces</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Coral Waist Beads</h3>
+        <p class="price">₦8,500</p>
+        <button onclick="selectItem('Coral Waist Beads', 8500)">Order This</button>
+      </div>
+      <div class="card">
+        <h3>Layered Pearl Choker</h3>
+        <p class="price">₦12,000</p>
+        <button onclick="selectItem('Layered Pearl Choker', 12000)">Order This</button>
+      </div>
+    </div>
+
+    <!-- Order Form -->
+    <div class="form-box">
+      <h3>Complete Your Order</h3>
+      <form id="orderForm">
+        <input type="text" id="custName" placeholder="Your Full Name" required>
+        <input type="tel" id="custPhone" placeholder="WhatsApp Number" required>
+        <input type="text" id="orderItem" placeholder="Selected Item" readonly required>
+        <input type="number" id="orderPrice" placeholder="Price (₦)" readonly required>
+        <textarea id="custAddress" placeholder="Delivery Address" required></textarea>
+        <button type="submit">Place Order</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Custom Booking Section -->
+  <section id="book" class="container">
+    <h2>Book a Custom Piece</h2>
+    <form id="bookingForm" class="form-box">
+      <input type="text" id="bookName" placeholder="Your Name" required>
+      <input type="tel" id="bookPhone" placeholder="WhatsApp Number" required>
+      <input type="date" id="bookDate" required>
+      <textarea id="bookDetails" placeholder="Describe colors, wrist/waist size, and event date" required></textarea>
+      <button type="submit">Request Booking</button>
+    </form>
+  </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
