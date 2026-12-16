@@ -16,36 +16,115 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
 
-// Helper to auto-fill order form when customer clicks "Order This"
+// Helper for Ready-Made items
 window.selectItem = (name, price) => {
   document.getElementById('orderItem').value = name;
   document.getElementById('orderPrice').value = price;
   document.getElementById('orderForm').scrollIntoView({ behavior: 'smooth' });
 };
 
-// 2. HANDLE CUSTOMER ORDERS (index.html)
+// 2. CUSTOM BRACELET CALCULATOR LOGIC
+let currentCustomDescription = "";
+let currentCustomPrice = 0;
+
+window.updateBraceletSummary = () => {
+  const sizeSelect = document.getElementById('braceletSize');
+  if (!sizeSelect) return;
+
+  const braceletSize = sizeSelect.value;
+  const baseFee = Number(sizeSelect.selectedOptions[0].dataset.fee);
+  const beadCards = document.querySelectorAll('.bead-option');
+
+  let totalBeads = 0;
+  let beadsCost = 0;
+  let chosenDetails = [];
+
+  beadCards.forEach((card) => {
+    const name = card.dataset.name;
+    const unitPrice = Number(card.dataset.price);
+    const beadSize = card.querySelector('.bead-size').value;
+    const qty = Number(card.querySelector('.bead-qty').value);
+
+    if (qty > 0) {
+      totalBeads += qty;
+      beadsCost += qty * unitPrice;
+      chosenDetails.push(`${qty}x ${name} (${beadSize})`);
+    }
+  });
+
+  document.getElementById('totalBeadCount').innerText = totalBeads;
+
+  if (totalBeads === 0) {
+    currentCustomDescription = "";
+    currentCustomPrice = 0;
+    document.getElementById('braceletSummaryText').innerText = "Select at least 1 bead above to build your bracelet.";
+    document.getElementById('customBraceletTotal').innerText = "0";
+  } else {
+    currentCustomPrice = baseFee + beadsCost;
+    currentCustomDescription = `Custom Bracelet [${braceletSize}]: ${chosenDetails.join(', ')}`;
+    document.getElementById('braceletSummaryText').innerText = currentCustomDescription;
+    document.getElementById('customBraceletTotal').innerText = currentCustomPrice.toLocaleString();
+  }
+};
+
+window.sendCustomBraceletToOrder = () => {
+  if (!currentCustomDescription || currentCustomPrice === 0) {
+    alert("Please enter the number of beads for at least one bead type first.");
+    return;
+  }
+  document.getElementById('orderItem').value = currentCustomDescription;
+  document.getElementById('orderPrice').value = currentCustomPrice;
+  document.getElementById('orderForm').scrollIntoView({ behavior: 'smooth' });
+};
+
+// 3. HANDLE CUSTOMER ORDERS + PAYSTACK PAYMENT
 const orderForm = document.getElementById('orderForm');
 if (orderForm) {
-  orderForm.addEventListener('submit', async (e) => {
+  orderForm.addEventListener('submit', (e) => {
     e.preventDefault();
+    const name = document.getElementById('custName').value;
+    const email = document.getElementById('custEmail').value;
+    const phone = document.getElementById('custPhone').value;
     const item = document.getElementById('orderItem').value;
     const price = Number(document.getElementById('orderPrice').value);
+    const address = document.getElementById('custAddress').value;
 
-    await addDoc(collection(db, "orders"), {
-      name: document.getElementById('custName').value,
-      phone: document.getElementById('custPhone').value,
-      item,
-      price,
-      address: document.getElementById('custAddress').value,
-      date: new Date().toLocaleDateString()
+    const popup = new PaystackPop();
+    popup.newTransaction({
+      key: 'pk_test_YOUR_PUBLIC_KEY', // Replace with your Paystack Public Key
+      email: email,
+      amount: price * 100,
+      currency: 'NGN',
+      onSuccess: async (transaction) => {
+        await addDoc(collection(db, "orders"), {
+          name,
+          email,
+          phone,
+          item,
+          price,
+          address,
+          paymentRef: transaction.reference,
+          status: "Paid",
+          date: new Date().toLocaleDateString()
+        });
+
+        await addDoc(collection(db, "ledger"), {
+          type: "income",
+          desc: `Order: ${item} (${name})`,
+          amount: price
+        });
+
+        alert("Payment successful! Your order has been sent to Ogori's BeadMade.");
+        orderForm.reset();
+      },
+      onCancel: () => {
+        alert("Payment cancelled.");
+      }
     });
-
-    alert("Order placed! We will contact you on WhatsApp.");
-    orderForm.reset();
   });
 }
 
-// 3. HANDLE CUSTOM BOOKINGS (index.html)
+// 4. HANDLE GENERAL BOOKINGS
 const bookingForm = document.getElementById('bookingForm');
 if (bookingForm) {
   bookingForm.addEventListener('submit', async (e) => {
@@ -61,7 +140,7 @@ if (bookingForm) {
   });
 }
 
-// 4. ADMIN LOGIN & ACCOUNTING LEDGER (admin.html)
+// 5. ADMIN LOGIN & ACCOUNTING LEDGER (admin.html)
 const loginForm = document.getElementById('loginForm');
 if (loginForm) {
   loginForm.addEventListener('submit', (e) => {
@@ -85,7 +164,6 @@ if (loginForm) {
   });
 }
 
-// Record Manual Income/Expense
 const ledgerForm = document.getElementById('ledgerForm');
 if (ledgerForm) {
   ledgerForm.addEventListener('submit', async (e) => {
@@ -99,7 +177,6 @@ if (ledgerForm) {
   });
 }
 
-// Live Calculation of Accounting Totals & Orders
 function loadDashboardData() {
   onSnapshot(collection(db, "ledger"), (snapshot) => {
     let income = 0, expense = 0;
@@ -128,7 +205,7 @@ function loadDashboardData() {
     list.innerHTML = "";
     snapshot.forEach((doc) => {
       const o = doc.data();
-      list.innerHTML += `<li><strong>${o.name}</strong> (${o.phone}) ordered <em>${o.item}</em> - ₦${o.price.toLocaleString()} | Address: ${o.address}</li>`;
+      list.innerHTML += `<li><strong>${o.name}</strong> (${o.phone}) ordered <em>${o.item}</em> — ₦${o.price.toLocaleString()} | Address: ${o.address}</li>`;
     });
   });
 }
