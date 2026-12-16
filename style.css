@@ -13,4 +13,4 @@ input, textarea, select, button { width: 100%; padding: 10px; margin: 6px 0; bor
 button { background: #5c3a21; color: white; border: none; font-weight: bold; cursor: pointer; }
 button:hover { background: #7a4e2d; }
 table { width: 100%; border-collapse: collapse; background: white; margin-bottom: 2rem; }
-th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+th, td { padding: 12px; border: 1px solid #694b4b; text-align: left; }
