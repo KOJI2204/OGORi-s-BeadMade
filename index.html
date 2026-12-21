@@ -78,7 +78,7 @@
     <div class="summary-box">
       <button type="button" onclick="finishBeadSelection()">Finish</button>
       <button type="button" onclick="toggleBeadSelection()">Toggle Bead Selection</button>
-      function toggleBeadSelection() {
+      window.toggleBeadSelection = function() =>{
   const section = document.getElementById('bead-selection');
   const isHidden = section.style.display === 'none' || getComputedStyle(section).display === 'none';
 
