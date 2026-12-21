@@ -4,36 +4,82 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ogori's BeadMade | Handcrafted Beadwork</title>
-<meta name="description" content="Ogori's BeadMade — handcrafted beadwork, custom bracelets, waist beads, and bookings.">
+  <meta name="description" content="Ogori's BeadMade — handcrafted beadwork, custom bracelets, waist beads, and bookings.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>✨ Ogori's BeadMade ✨</h1>
+    <h1>Ogori's BeadMade</h1>
     <nav>
-      <a href="#shop">Ready-Made</a>
+      <a href="#ready-made">Ready-Made</a>
+      <a href="#bead-selection">Beads</a>
       <a href="#customizer">Custom Bracelet</a>
-      <a href="#book">Other Bookings</a>
+      <a href="#book">Bookings</a>
       <a href="admin.html">Owner Login</a>
     </nav>
   </header>
 
-  <!-- 1. READY-MADE GALLERY WITH PICTURES -->
-  <section id="shop" class="container">
+  <!-- 1. READY-MADE PIECES ENTRY -->
+  <section id="ready-made" class="container">
     <h2>Ready-Made Pieces</h2>
-    <div class="grid">
-      <div class="card">
-        <img src="images/bracelet.jpg" alt="bracelet" class="product-img">
-        <h3>Custom Bracelet</h3>
-        <p class="price">₦3,000</p>
-        <button onclick="selectItem('Custom Bracelet', 3000)">Order This</button>
+    <div class="card">
+      <p>Browse our available beads, check stock levels, and pick the quantities you want.</p>
+      <a href="#bead-selection">
+        <button type="button">Select</button>
+      </a>
+    </div>
+  </section>
+
+  <!-- 2. BEAD SELECTION (PICTURE, PRICE, AVAILABILITY & STOCK) -->
+  <section id="bead-selection" class="container">
+    <h2>Select Beads</h2>
+    <div class="grid" id="readyMadeBeadsGrid">
+
+      <!-- Bead 1: Available -->
+      <div class="card bead-select-card" data-id="Bead 1" data-price="1500" data-stock="12">
+        <img src="images/coral-beads.jpg" alt="Bead 1" class="product-img">
+        <p class="price">₦1,500</p>
+        <p class="status available"><strong>Status:</strong> Available</p>
+        <p class="stock"><strong>Remaining:</strong> 12</p>
+        <label>Quantity:</label>
+        <input type="number" class="select-qty" min="0" max="12" value="0">
       </div>
-      <div class="card">
-        <img src="images/necklace.jpg" alt="necklace" class="product-img">
-        <h3>Custom Necklace</h3>
-        <p class="price">₦4,000</p>
-        <button onclick="selectItem('Custom Necklace', 4000)">Order This</button>
+
+      <!-- Bead 2: Available -->
+      <div class="card bead-select-card" data-id="Bead 2" data-price="2000" data-stock="5">
+        <img src="images/pearl-beads.jpg" alt="Bead 2" class="product-img">
+        <p class="price">₦2,000</p>
+        <p class="status available"><strong>Status:</strong> Available</p>
+        <p class="stock"><strong>Remaining:</strong> 5</p>
+        <label>Quantity:</label>
+        <input type="number" class="select-qty" min="0" max="5" value="0">
       </div>
+
+      <!-- Bead 3: Not Available (Out of Stock) -->
+      <div class="card bead-select-card" data-id="Bead 3" data-price="1200" data-stock="0">
+        <img src="images/crystal-beads.jpg" alt="Bead 3" class="product-img">
+        <p class="price">₦1,200</p>
+        <p class="status out-of-stock"><strong>Status:</strong> Not Available</p>
+        <p class="stock"><strong>Remaining:</strong> 0</p>
+        <label>Quantity:</label>
+        <input type="number" class="select-qty" min="0" max="0" value="0" disabled>
+      </div>
+
+      <!-- Bead 4: Available -->
+      <div class="card bead-select-card" data-id="Bead 4" data-price="1000" data-stock="20">
+        <img src="images/gold-spacer.jpg" alt="Bead 4" class="product-img">
+        <p class="price">₦1,000</p>
+        <p class="status available"><strong>Status:</strong> Available</p>
+        <p class="stock"><strong>Remaining:</strong> 20</p>
+        <label>Quantity:</label>
+        <input type="number" class="select-qty" min="0" max="20" value="0">
+      </div>
+
+    </div>
+
+    <div class="summary-box">
+      <button type="button" onclick="finishBeadSelection()">Finish</button>
+      <p id="beadCalcOutput">Choose quantities above and press <strong>Finish</strong> to calculate your order.</p>
     </div>
 
     <!-- Order Form -->
@@ -43,19 +89,18 @@
         <input type="text" id="custName" placeholder="Your Full Name" required>
         <input type="email" id="custEmail" placeholder="Your Email Address" required>
         <input type="tel" id="custPhone" placeholder="WhatsApp Number" required>
-        <input type="text" id="orderItem" placeholder="Selected Item" readonly required>
-        <input type="number" id="orderPrice" placeholder="Price (₦)" readonly required>
+        <input type="text" id="orderItem" placeholder="Selected Item(s)" readonly required>
+        <input type="number" id="orderPrice" placeholder="Total Price (₦)" readonly required>
         <textarea id="custAddress" placeholder="Delivery Address" required></textarea>
         <button type="submit">Pay & Place Order</button>
       </form>
     </div>
   </section>
 
-  <!-- 2. CUSTOM BRACELET BUILDER -->
+  <!-- 3. CUSTOM BRACELET BUILDER -->
   <section id="customizer" class="container">
     <h2>Design Your Custom Bracelet</h2>
     <div class="form-box">
-      <!-- Step A: Wrist / Bracelet Size -->
       <label for="braceletSize"><strong>1. Select Bracelet Size:</strong></label>
       <select id="braceletSize" onchange="updateBraceletSummary()">
         <option value="Medium (7 inches)" data-fee="1500">Medium (7 inches) — Base ₦1,500</option>
@@ -63,10 +108,8 @@
         <option value="Extra Large (9 inches)" data-fee="2500">Extra Large (9 inches) — Base ₦2,500</option>
       </select>
 
-      <!-- Step B: Bead Gallery with Pictures, Sizes, and Counts -->
       <p><strong>2. Pick Bead Colors, Sizes & Quantities:</strong></p>
       <div class="grid" id="beadCatalog">
-        <!-- Bead Option 1 -->
         <div class="card bead-option" data-name="Red Coral Bead" data-price="150">
           <img src="images/coral-beads.jpg" alt="Red Coral Bead" class="bead-img">
           <h4>Red Coral Bead</h4>
@@ -81,7 +124,6 @@
           <input type="number" class="bead-qty" min="0" max="50" value="0" onchange="updateBraceletSummary()">
         </div>
 
-        <!-- Bead Option 2 -->
         <div class="card bead-option" data-name="Freshwater Pearl" data-price="200">
           <img src="images/pearl-beads.jpg" alt="Freshwater Pearl" class="bead-img">
           <h4>Freshwater Pearl</h4>
@@ -96,7 +138,6 @@
           <input type="number" class="bead-qty" min="0" max="50" value="0" onchange="updateBraceletSummary()">
         </div>
 
-        <!-- Bead Option 3 -->
         <div class="card bead-option" data-name="Emerald Glass Crystal" data-price="120">
           <img src="images/crystal-beads.jpg" alt="Emerald Glass Crystal" class="bead-img">
           <h4>Emerald Glass Crystal</h4>
@@ -111,7 +152,6 @@
           <input type="number" class="bead-qty" min="0" max="50" value="0" onchange="updateBraceletSummary()">
         </div>
 
-        <!-- Bead Option 4 -->
         <div class="card bead-option" data-name="Gold Spacer Bead" data-price="100">
           <img src="images/gold-spacer.jpg" alt="Gold Spacer Bead" class="bead-img">
           <h4>Gold Spacer Bead</h4>
@@ -126,7 +166,6 @@
         </div>
       </div>
 
-      <!-- Live Summary Box -->
       <div class="summary-box">
         <h4>Your Custom Bracelet Summary</h4>
         <p id="braceletSummaryText">Select at least 1 bead above to build your bracelet.</p>
@@ -137,7 +176,7 @@
     </div>
   </section>
 
-  <!-- 3. GENERAL EVENT / OTHER BOOKINGS -->
+  <!-- 4. GENERAL BOOKINGS -->
   <section id="book" class="container">
     <h2>Book Other Custom Pieces (Waist Beads, Bridal, Sets)</h2>
     <form id="bookingForm" class="form-box">
@@ -148,6 +187,46 @@
       <button type="submit">Request Booking</button>
     </form>
   </section>
+
+  <!-- Inline script for the "Finish" calculation -->
+  <script>
+    function finishBeadSelection() {
+      const cards = document.querySelectorAll('.bead-select-card');
+      let total = 0;
+      let items = [];
+
+      cards.forEach((card) => {
+        const id = card.dataset.id;
+        const price = Number(card.dataset.price);
+        const stock = Number(card.dataset.stock);
+        const qtyInput = card.querySelector('.select-qty');
+        let qty = Number(qtyInput.value);
+
+        if (qty > stock) {
+          qty = stock;
+          qtyInput.value = stock;
+        }
+
+        if (qty > 0 && stock > 0) {
+          total += qty * price;
+          items.push(`${qty}x ${id}`);
+        }
+      });
+
+      const output = document.getElementById('beadCalcOutput');
+      if (items.length === 0) {
+        output.innerHTML = "Please select a quantity of at least 1 available bead before pressing <strong>Finish</strong>.";
+        return;
+      }
+
+      const summary = items.join(', ');
+      output.innerHTML = `<strong>Order Summary:</strong> ${summary}<br><strong>Total:</strong> ₦${total.toLocaleString()}`;
+
+      document.getElementById('orderItem').value = summary;
+      document.getElementById('orderPrice').value = total;
+      document.getElementById('orderForm').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
 
   <script src="https://js.paystack.co/v2/inline.js"></script>
   <script type="module" src="app.js"></script>
