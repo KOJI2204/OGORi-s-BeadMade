@@ -24,14 +24,12 @@
     <h2>Ready-Made Pieces</h2>
     <div class="card">
       <p>Browse our available beads, check stock levels, and pick the quantities you want.</p>
-      <a href="#bead-selection">
-        <button type="button">Select</button>
-      </a>
+      <button type="button" onclick="toggleBeadSelection()">Select</button>
     </div>
   </section>
 
-  <!-- 2. BEAD SELECTION (PICTURE, PRICE, AVAILABILITY & STOCK) -->
-  <section id="bead-selection" class="container">
+  <!-- 2. BEAD SELECTION (HIDDEN UNTIL "SELECT" IS CLICKED) -->
+  <section id="bead-selection" class="container" style="display: none;">
     <h2>Select Beads</h2>
     <div class="grid" id="readyMadeBeadsGrid">
 
@@ -79,6 +77,18 @@
 
     <div class="summary-box">
       <button type="button" onclick="finishBeadSelection()">Finish</button>
+      <button type="button" onclick="toggleBeadSelection()">Toggle Bead Selection</button>
+      function toggleBeadSelection() {
+  const section = document.getElementById('bead-selection');
+  const isHidden = section.style.display === 'none' || getComputedStyle(section).display === 'none';
+
+  if (isHidden) {
+    section.style.display = 'block';
+    section.scrollIntoView({ behavior: 'smooth' });
+  } else {
+    section.style.display = 'none';
+  }
+}
       <p id="beadCalcOutput">Choose quantities above and press <strong>Finish</strong> to calculate your order.</p>
     </div>
 
