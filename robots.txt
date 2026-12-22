@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ogoris-beadmade.netlify.app/sitemap.xml
