@@ -12,14 +12,13 @@
     <h1>Ogori's BeadMade</h1>
     <nav>
       <a href="#ready-made">Ready-Made</a>
-      <a href="#bead-selection">Beads</a>
       <a href="#customizer">Custom Bracelet</a>
       <a href="#book">Bookings</a>
       <a href="admin.html">Owner Login</a>
     </nav>
   </header>
 
-  <!-- 1. READY-MADE PIECES ENTRY -->
+  <!-- 1. READY-MADE PIECES -->
   <section id="ready-made" class="container">
     <h2>Ready-Made Pieces</h2>
     <div class="card">
@@ -77,18 +76,6 @@
 
     <div class="summary-box">
       <button type="button" onclick="finishBeadSelection()">Finish</button>
-      <button type="button" onclick="toggleBeadSelection()">Toggle Bead Selection</button>
-      window.toggleBeadSelection = function() =>{
-  const section = document.getElementById('bead-selection');
-  const isHidden = section.style.display === 'none' || getComputedStyle(section).display === 'none';
-
-  if (isHidden) {
-    section.style.display = 'block';
-    section.scrollIntoView({ behavior: 'smooth' });
-  } else {
-    section.style.display = 'none';
-  }
-}
       <p id="beadCalcOutput">Choose quantities above and press <strong>Finish</strong> to calculate your order.</p>
     </div>
 
@@ -198,12 +185,27 @@
     </form>
   </section>
 
-  <!-- Inline script for the "Finish" calculation -->
   <script>
-    function finishBeadSelection() {
+    window.toggleBeadSelection = function () {
+      const section = document.getElementById('bead-selection');
+      if (!section) return;
+
+      const isHidden =
+        section.style.display === 'none' ||
+        getComputedStyle(section).display === 'none';
+
+      if (isHidden) {
+        section.style.display = 'block';
+        section.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        section.style.display = 'none';
+      }
+    };
+
+    window.finishBeadSelection = function () {
       const cards = document.querySelectorAll('.bead-select-card');
       let total = 0;
-      let items = [];
+      const items = [];
 
       cards.forEach((card) => {
         const id = card.dataset.id;
@@ -235,7 +237,7 @@
       document.getElementById('orderItem').value = summary;
       document.getElementById('orderPrice').value = total;
       document.getElementById('orderForm').scrollIntoView({ behavior: 'smooth' });
-    }
+    };
   </script>
 
   <script src="https://js.paystack.co/v2/inline.js"></script>
