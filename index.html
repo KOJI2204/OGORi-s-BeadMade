@@ -4,17 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ogori's BeadMade | Handmade Bracelets and Waist Beads in Nigeria</title>
-<meta name="description" content="Handmade bracelets, custom beadwork, waist beads and bridal sets. See prices and order from Ogori's BeadMade.">
-<link rel="canonical" href="https://ogoris-beadmade.netlify.app/">
-<meta property="og:title" content="Ogori's BeadMade">
-<meta property="og:description" content="Handmade and custom beadwork.">
-<meta property="og:url" content="https://ogoris-beadmade.netlify.app/">
-<meta property="og:image" content="https://ogoris-beadmade.netlify.app/images/cover.jpg">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Store","name":"Ogori's BeadMade",
- "url":"https://ogoris-beadmade.netlify.app/",
- "description":"Handcrafted bracelets, waist beads and custom beadwork."}
-</script>
+  <meta name="description" content="Handmade bracelets, custom beadwork, waist beads and bridal sets. See prices and order from Ogori's BeadMade.">
+  <link rel="canonical" href="https://ogoris-beadmade.netlify.app/">
+  <meta property="og:title" content="Ogori's BeadMade">
+  <meta property="og:description" content="Handmade and custom beadwork.">
+  <meta property="og:url" content="https://ogoris-beadmade.netlify.app/">
+  <meta property="og:image" content="https://ogoris-beadmade.netlify.app/images/cover.jpg">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "Ogori's BeadMade",
+      "url": "https://ogoris-beadmade.netlify.app/",
+      "description": "Handcrafted bracelets, waist beads and custom beadwork."
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
@@ -41,55 +46,45 @@
     <h2>Select Beads</h2>
     <div class="grid" id="readyMadeBeadsGrid">
 
-      <!-- Bracelet 1: Available -->
-      <div class="card bracelet-select-card" data-id="Bracelet 1" data-price="1500" data-stock="12">
-        <img src="images/WhatsApp Image 2026-12-21 at 18.42.50 (1).jpeg" alt="Bracelet 1" class="product-img">
+      <!-- Bead 1: Available -->
+      <div class="card bead-select-card" data-id="Bead 1" data-price="1500" data-stock="12">
+        <img src="images/coral-beads.jpg" alt="Bead 1" class="product-img">
         <p class="price">₦1,500</p>
-        <p class="status available"><strong>Status:</strong> Available</p>
-        <p class="stock"><strong>Remaining:</strong> 12</p>
-        <label>Quantity:</label>
-        <input type="number" class="select-qty" min="0" max="12" value="0">
+        <p class="status available">Status: Available</p>
+        <p class="stock">Remaining: 12</p>
+        <label for="qty-bead-1">Quantity:</label>
+        <input id="qty-bead-1" type="number" class="select-qty" min="0" max="12" value="0">
       </div>
 
-      <!-- Bracelet 2: Available -->
-      <div class="card bracelet-select-card" data-id="Bracelet 2" data-price="2000" data-stock="5">
-        <img src="images/WhatsApp Image 2026-12-21 at 18.42.59.jpeg" alt="Bracelet 2" class="product-img">
+      <!-- Bead 2: Available -->
+      <div class="card bead-select-card" data-id="Bead 2" data-price="2000" data-stock="5">
+        <img src="images/pearl-beads.jpg" alt="Bead 2" class="product-img">
         <p class="price">₦2,000</p>
-        <p class="status available"><strong>Status:</strong> Available</p>
-        <p class="stock"><strong>Remaining:</strong> 5</p>
-        <label>Quantity:</label>
-        <input type="number" class="select-qty" min="0" max="5" value="0">
+        <p class="status available">Status: Available</p>
+        <p class="stock">Remaining: 5</p>
+        <label for="qty-bead-2">Quantity:</label>
+        <input id="qty-bead-2" type="number" class="select-qty" min="0" max="5" value="0">
       </div>
 
-      <!-- Bracelet 3: Not Available (Out of Stock) -->
-      <div class="card bracelet-select-card" data-id="Bracelet 3" data-price="1200" data-stock="0">
-        <img src="images/WhatsApp Image 2026-12-21 at 18.43.08.jpeg" alt="Bracelet 3" class="product-img">
+      <!-- Bead 3: Not Available (Out of Stock) -->
+      <div class="card bead-select-card" data-id="Bead 3" data-price="1200" data-stock="0">
+        <img src="images/crystal-beads.jpg" alt="Bead 3" class="product-img">
         <p class="price">₦1,200</p>
-        <p class="status out-of-stock"><strong>Status:</strong> Not Available</p>
-        <p class="stock"><strong>Remaining:</strong> 0</p>
-        <label>Quantity:</label>
-        <input type="number" class="select-qty" min="0" max="0" value="0" disabled>
+        <p class="status out-of-stock">Status: Not Available</p>
+        <p class="stock">Remaining: 0</p>
+        <label for="qty-bead-3">Quantity:</label>
+        <input id="qty-bead-3" type="number" class="select-qty" min="0" max="0" value="0" disabled>
       </div>
 
-      <!-- Bracelet 4: Available -->
-      <div class="card bracelet-select-card" data-id="Bracelet 4" data-price="1000" data-stock="20">
-        <img src="images/WhatsApp Image 2026-12-21 at 18.43.22.jpeg" alt="Bracelet 4" class="product-img">
+      <!-- Bead 4: Available -->
+      <div class="card bead-select-card" data-id="Bead 4" data-price="1000" data-stock="20">
+        <img src="images/gold-spacer.jpg" alt="Bead 4" class="product-img">
         <p class="price">₦1,000</p>
-        <p class="status available"><strong>Status:</strong> Available</p>
-        <p class="stock"><strong>Remaining:</strong> 20</p>
-        <label>Quantity:</label>
-        <input type="number" class="select-qty" min="0" max="20" value="0">
+        <p class="status available">Status: Available</p>
+        <p class="stock">Remaining: 20</p>
+        <label for="qty-bead-4">Quantity:</label>
+        <input id="qty-bead-4" type="number" class="select-qty" min="0" max="20" value="0">
       </div>
-
-      <!-- Bracelet 5: Available -->
-      <div class="card bracelet-select-card" data-id="Bracelet 5" data-price="2500" data-stock="8">
-        <img src="images/WhatsApp Image 2026-12-21 at 18.42.53.jpeg" alt="Bracelet 5" class="product-img">
-        <p class="price">₦2,500</p>
-        <p class="status available"><strong>Status:</strong> Available</p>
-        <p class="stock"><strong>Remaining:</strong> 8</p>
-        <label>Quantity:</label>
-        <input type="number" class="select-qty" min="0" max="8" value="0">
-      </div> 
 
     </div>
 
@@ -103,68 +98,68 @@
   <section id="customizer" class="container">
     <h2>Design Your Custom Bracelet</h2>
     <div class="form-box">
-      <label for="braceletSize"><strong>1. Select Bracelet Size:</strong></label>
+      <label for="braceletSize">1. Select Bracelet Size:</label>
       <select id="braceletSize" onchange="updateBraceletSummary()">
         <option value="Medium (7 inches)" data-fee="1500">Medium (7 inches) — Base ₦1,500</option>
         <option value="Large (8 inches)" data-fee="2000">Large (8 inches) — Base ₦2,000</option>
         <option value="Extra Large (9 inches)" data-fee="2500">Extra Large (9 inches) — Base ₦2,500</option>
       </select>
 
-      <p><strong>2. Pick Bead Colors, Sizes & Quantities:</strong></p>
+      <p><strong>2. Pick Bead Colors, Sizes &amp; Quantities:</strong></p>
       <div class="grid" id="beadCatalog">
         <div class="card bead-option" data-name="Red Coral Bead" data-price="150">
           <img src="images/coral-beads.jpg" alt="Red Coral Bead" class="bead-img">
           <h4>Red Coral Bead</h4>
           <p class="price">₦150 / bead</p>
-          <label>Bead Size:</label>
-          <select class="bead-size" onchange="updateBraceletSummary()">
+          <label for="size-coral">Bead Size:</label>
+          <select id="size-coral" class="bead-size" onchange="updateBraceletSummary()">
             <option value="6mm">6mm (Small)</option>
             <option value="8mm" selected>8mm (Standard)</option>
             <option value="10mm">10mm (Chunky)</option>
           </select>
-          <label>Number of Beads:</label>
-          <input type="number" class="bead-qty" min="0" max="50" value="0" onchange="updateBraceletSummary()">
+          <label for="qty-coral">Number of Beads:</label>
+          <input id="qty-coral" type="number" class="bead-qty" min="0" max="50" value="0" onchange="updateBraceletSummary()">
         </div>
 
         <div class="card bead-option" data-name="Freshwater Pearl" data-price="200">
           <img src="images/pearl-beads.jpg" alt="Freshwater Pearl" class="bead-img">
           <h4>Freshwater Pearl</h4>
           <p class="price">₦200 / bead</p>
-          <label>Bead Size:</label>
-          <select class="bead-size" onchange="updateBraceletSummary()">
+          <label for="size-pearl">Bead Size:</label>
+          <select id="size-pearl" class="bead-size" onchange="updateBraceletSummary()">
             <option value="6mm">6mm (Small)</option>
             <option value="8mm" selected>8mm (Standard)</option>
             <option value="10mm">10mm (Chunky)</option>
           </select>
-          <label>Number of Beads:</label>
-          <input type="number" class="bead-qty" min="0" max="50" value="0" onchange="updateBraceletSummary()">
+          <label for="qty-pearl">Number of Beads:</label>
+          <input id="qty-pearl" type="number" class="bead-qty" min="0" max="50" value="0" onchange="updateBraceletSummary()">
         </div>
 
         <div class="card bead-option" data-name="Emerald Glass Crystal" data-price="120">
           <img src="images/crystal-beads.jpg" alt="Emerald Glass Crystal" class="bead-img">
           <h4>Emerald Glass Crystal</h4>
           <p class="price">₦120 / bead</p>
-          <label>Bead Size:</label>
-          <select class="bead-size" onchange="updateBraceletSummary()">
+          <label for="size-crystal">Bead Size:</label>
+          <select id="size-crystal" class="bead-size" onchange="updateBraceletSummary()">
             <option value="6mm">6mm (Small)</option>
             <option value="8mm" selected>8mm (Standard)</option>
             <option value="10mm">10mm (Chunky)</option>
           </select>
-          <label>Number of Beads:</label>
-          <input type="number" class="bead-qty" min="0" max="50" value="0" onchange="updateBraceletSummary()">
+          <label for="qty-crystal">Number of Beads:</label>
+          <input id="qty-crystal" type="number" class="bead-qty" min="0" max="50" value="0" onchange="updateBraceletSummary()">
         </div>
 
         <div class="card bead-option" data-name="Gold Spacer Bead" data-price="100">
           <img src="images/gold-spacer.jpg" alt="Gold Spacer Bead" class="bead-img">
           <h4>Gold Spacer Bead</h4>
           <p class="price">₦100 / bead</p>
-          <label>Bead Size:</label>
-          <select class="bead-size" onchange="updateBraceletSummary()">
+          <label for="size-gold">Bead Size:</label>
+          <select id="size-gold" class="bead-size" onchange="updateBraceletSummary()">
             <option value="4mm">4mm (Tiny Spacer)</option>
             <option value="6mm" selected>6mm (Standard)</option>
           </select>
-          <label>Number of Beads:</label>
-          <input type="number" class="bead-qty" min="0" max="50" value="0" onchange="updateBraceletSummary()">
+          <label for="qty-gold">Number of Beads:</label>
+          <input id="qty-gold" type="number" class="bead-qty" min="0" max="50" value="0" onchange="updateBraceletSummary()">
         </div>
       </div>
 
@@ -178,8 +173,8 @@
     </div>
   </section>
 
+  <!-- ORDER FORM -->
   <section id="order" class="container">
-    <!-- Order Form -->
     <div class="form-box">
       <h3>Complete Your Order</h3>
       <form id="orderForm">
@@ -189,7 +184,7 @@
         <input type="text" id="orderItem" placeholder="Selected Item(s)" readonly required>
         <input type="number" id="orderPrice" placeholder="Total Price (₦)" readonly required>
         <textarea id="custAddress" placeholder="Delivery Address" required></textarea>
-        <button type="submit">Pay & Place Order</button>
+        <button type="submit">Pay &amp; Place Order</button>
       </form>
     </div>
   </section>
@@ -224,7 +219,7 @@
     };
 
     window.finishBeadSelection = function () {
-      const cards = document.querySelectorAll('.bracelet-select-card');
+      const cards = document.querySelectorAll('.bead-select-card');
       let total = 0;
       const items = [];
 
