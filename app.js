@@ -2,7 +2,6 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebas
 import { getFirestore, collection, addDoc, onSnapshot, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-// 1. PASTE YOUR FIREBASE CONFIG HERE
 const firebaseConfig = {
   apiKey: "AIzaSyCUgN49MlxK42OiGuPZHG-sIXdqQTbrRZI",
   authDomain: "ogori-s-beadmakes.firebaseapp.com",
@@ -13,19 +12,16 @@ const firebaseConfig = {
   measurementId: "G-K4SRRF6SG2"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
 
-// Helper for Ready-Made items
 window.selectItem = (name, price) => {
   document.getElementById('orderItem').value = name;
   document.getElementById('orderPrice').value = price;
   document.getElementById('orderForm').scrollIntoView({ behavior: 'smooth' });
 };
 
-// 2. CUSTOM BRACELET CALCULATOR LOGIC
 let currentCustomDescription = "";
 let currentCustomPrice = 0;
 
@@ -81,17 +77,16 @@ window.sendCustomBraceletToOrder = () => {
   document.getElementById('orderForm').scrollIntoView({ behavior: 'smooth' });
 };
 
-// 3. HANDLE CUSTOMER ORDERS + PAYSTACK PAYMENT
 const orderForm = document.getElementById('orderForm');
 if (orderForm) {
   orderForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const name = document.getElementById('custName').value;
-    const email = document.getElementById('custEmail').value;
-    const phone = document.getElementById('custPhone').value;
-    const item = document.getElementById('orderItem').value;
+    const name = document.getElementById('custName').value.trim();
+    const email = document.getElementById('custEmail').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const item = document.getElementById('orderItem').value.trim();
     const price = Number(document.getElementById('orderPrice').value);
-    const address = document.getElementById('custAddress').value;
+    const address = document.getElementById('custAddress').value.trim();
 
     if (!item || price <= 0) {
       alert("Please choose your beads before paying.");
@@ -100,8 +95,8 @@ if (orderForm) {
 
     const popup = new PaystackPop();
     popup.newTransaction({
-      key: 'pk_test_YOUR_PUBLIC_KEY', // Replace with your Paystack Public Key
-      email: email,
+      key: 'pk_test_YOUR_PUBLIC_KEY', // Replace with your actual Paystack public key
+      email,
       amount: price * 100,
       currency: 'NGN',
       onSuccess: async (transaction) => {
@@ -114,8 +109,13 @@ if (orderForm) {
           });
           alert("Payment successful! Your order has been sent to Ogori's BeadMade.");
           orderForm.reset();
+          document.querySelectorAll('.select-qty').forEach((input) => { input.value = 0; });
+          const calcOut = document.getElementById('beadCalcOutput');
+          if (calcOut) {
+            calcOut.innerHTML = "Choose quantities above and press <strong>Finish</strong> to calculate your order.";
+          }
         } catch (err) {
-          alert(`You paid, but the order was not saved. Please send this reference to us on WhatsApp: ${transaction.reference}`);
+          alert(`You paid, but the order was not saved. Please send this reference on WhatsApp: ${transaction.reference}`);
         }
       },
       onCancel: () => {
@@ -125,17 +125,16 @@ if (orderForm) {
   });
 }
 
-// 4. HANDLE GENERAL BOOKINGS
 const bookingForm = document.getElementById('bookingForm');
 if (bookingForm) {
   bookingForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     try {
       await addDoc(collection(db, "bookings"), {
-        name: document.getElementById('bookName').value,
-        phone: document.getElementById('bookPhone').value,
+        name: document.getElementById('bookName').value.trim(),
+        phone: document.getElementById('bookPhone').value.trim(),
         targetDate: document.getElementById('bookDate').value,
-        details: document.getElementById('bookDetails').value
+        details: document.getElementById('bookDetails').value.trim()
       });
       alert("Booking request sent!");
       bookingForm.reset();
@@ -145,14 +144,13 @@ if (bookingForm) {
   });
 }
 
-// 5. ADMIN LOGIN & ACCOUNTING LEDGER (admin.html)
 const loginForm = document.getElementById('loginForm');
 if (loginForm) {
   loginForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const email = document.getElementById('adminEmail').value;
+    const email = document.getElementById('adminEmail').value.trim();
     const pass = document.getElementById('adminPassword').value;
-    signInWithEmailAndPassword(auth, email, pass).catch(err => alert(err.message));
+    signInWithEmailAndPassword(auth, email, pass).catch((err) => alert(err.message));
   });
 
   document.getElementById('logoutBtn').addEventListener('click', () => signOut(auth));
@@ -173,16 +171,19 @@ const ledgerForm = document.getElementById('ledgerForm');
 if (ledgerForm) {
   ledgerForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    await addDoc(collection(db, "ledger"), {
-      type: document.getElementById('entryType').value,
-      desc: document.getElementById('entryDesc').value,
-      amount: Number(document.getElementById('entryAmount').value)
-    });
-    ledgerForm.reset();
+    try {
+      await addDoc(collection(db, "ledger"), {
+        type: document.getElementById('entryType').value,
+        desc: document.getElementById('entryDesc').value.trim(),
+        amount: Number(document.getElementById('entryAmount').value)
+      });
+      ledgerForm.reset();
+    } catch (err) {
+      alert(`Could not save entry: ${err.message}`);
+    }
   });
 }
 
-// Customer text is added with textContent so it can never run as code
 function cell(tag, text) {
   const el = document.createElement(tag);
   el.textContent = text;
@@ -195,7 +196,7 @@ let ledgerIds = new Set();
 let orders = [];
 
 function loadDashboardData() {
-  if (listening) return; // do not attach twice after logging in again
+  if (listening) return;
   listening = true;
   const failed = (err) => alert(`Could not load data: ${err.message}`);
 
