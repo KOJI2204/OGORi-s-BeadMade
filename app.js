@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getFirestore, collection, addDoc, onSnapshot, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
 // 1. PASTE YOUR FIREBASE CONFIG HERE
@@ -45,7 +45,9 @@ window.updateBraceletSummary = () => {
     const name = card.dataset.name;
     const unitPrice = Number(card.dataset.price);
     const beadSize = card.querySelector('.bead-size').value;
-    const qty = Number(card.querySelector('.bead-qty').value);
+    const box = card.querySelector('.bead-qty');
+    const qty = Math.min(50, Math.max(0, Math.floor(Number(box.value) || 0)));
+    box.value = qty;
 
     if (qty > 0) {
       totalBeads += qty;
@@ -91,6 +93,11 @@ if (orderForm) {
     const price = Number(document.getElementById('orderPrice').value);
     const address = document.getElementById('custAddress').value;
 
+    if (!item || price <= 0) {
+      alert("Please choose your beads before paying.");
+      return;
+    }
+
     const popup = new PaystackPop();
     popup.newTransaction({
       key: 'pk_test_YOUR_PUBLIC_KEY', // Replace with your Paystack Public Key
@@ -98,26 +105,18 @@ if (orderForm) {
       amount: price * 100,
       currency: 'NGN',
       onSuccess: async (transaction) => {
-        await addDoc(collection(db, "orders"), {
-          name,
-          email,
-          phone,
-          item,
-          price,
-          address,
-          paymentRef: transaction.reference,
-          status: "Paid",
-          date: new Date().toLocaleDateString()
-        });
-
-        await addDoc(collection(db, "ledger"), {
-          type: "income",
-          desc: `Order: ${item} (${name})`,
-          amount: price
-        });
-
-        alert("Payment successful! Your order has been sent to Ogori's BeadMade.");
-        orderForm.reset();
+        try {
+          await addDoc(collection(db, "orders"), {
+            name, email, phone, item, price, address,
+            paymentRef: transaction.reference,
+            status: "Awaiting check",
+            date: new Date().toLocaleDateString()
+          });
+          alert("Payment successful! Your order has been sent to Ogori's BeadMade.");
+          orderForm.reset();
+        } catch (err) {
+          alert(`You paid, but the order was not saved. Please send this reference to us on WhatsApp: ${transaction.reference}`);
+        }
       },
       onCancel: () => {
         alert("Payment cancelled.");
@@ -131,14 +130,18 @@ const bookingForm = document.getElementById('bookingForm');
 if (bookingForm) {
   bookingForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    await addDoc(collection(db, "bookings"), {
-      name: document.getElementById('bookName').value,
-      phone: document.getElementById('bookPhone').value,
-      targetDate: document.getElementById('bookDate').value,
-      details: document.getElementById('bookDetails').value
-    });
-    alert("Booking request sent!");
-    bookingForm.reset();
+    try {
+      await addDoc(collection(db, "bookings"), {
+        name: document.getElementById('bookName').value,
+        phone: document.getElementById('bookPhone').value,
+        targetDate: document.getElementById('bookDate').value,
+        details: document.getElementById('bookDetails').value
+      });
+      alert("Booking request sent!");
+      bookingForm.reset();
+    } catch (err) {
+      alert("Your booking was not sent. Please try again.");
+    }
   });
 }
 
@@ -179,35 +182,64 @@ if (ledgerForm) {
   });
 }
 
+// Customer text is added with textContent so it can never run as code
+function cell(tag, text) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  return el;
+}
+const naira = (n) => `₦${Number(n || 0).toLocaleString()}`;
+
+let listening = false;
+let ledgerIds = new Set();
+let orders = [];
+
 function loadDashboardData() {
+  if (listening) return; // do not attach twice after logging in again
+  listening = true;
+  const failed = (err) => alert(`Could not load data: ${err.message}`);
+
   onSnapshot(collection(db, "ledger"), (snapshot) => {
     let income = 0, expense = 0;
-    const table = document.getElementById('ledgerTable');
-    table.innerHTML = "";
-
-    snapshot.forEach((doc) => {
-      const data = doc.data();
+    ledgerIds = new Set(snapshot.docs.map((d) => d.id));
+    document.getElementById('ledgerTable').replaceChildren(...snapshot.docs.map((d) => {
+      const data = d.data();
       if (data.type === 'income') income += data.amount;
       else expense += data.amount;
-
-      table.innerHTML += `<tr>
-        <td>${data.type.toUpperCase()}</td>
-        <td>${data.desc}</td>
-        <td>₦${data.amount.toLocaleString()}</td>
-      </tr>`;
-    });
-
-    document.getElementById('totalIncome').innerText = `₦${income.toLocaleString()}`;
-    document.getElementById('totalExpense').innerText = `₦${expense.toLocaleString()}`;
-    document.getElementById('netProfit').innerText = `₦${(income - expense).toLocaleString()}`;
-  });
+      const row = document.createElement('tr');
+      row.append(cell('td', String(data.type).toUpperCase()), cell('td', data.desc), cell('td', naira(data.amount)));
+      return row;
+    }));
+    document.getElementById('totalIncome').innerText = naira(income);
+    document.getElementById('totalExpense').innerText = naira(expense);
+    document.getElementById('netProfit').innerText = naira(income - expense);
+    showOrders();
+  }, failed);
 
   onSnapshot(collection(db, "orders"), (snapshot) => {
-    const list = document.getElementById('ordersList');
-    list.innerHTML = "";
-    snapshot.forEach((doc) => {
-      const o = doc.data();
-      list.innerHTML += `<li><strong>${o.name}</strong> (${o.phone}) ordered <em>${o.item}</em> — ₦${o.price.toLocaleString()} | Address: ${o.address}</li>`;
-    });
-  });
+    orders = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+    showOrders();
+  }, failed);
+
+  onSnapshot(collection(db, "bookings"), (snapshot) => {
+    document.getElementById('bookingsList').replaceChildren(...snapshot.docs.map((d) => {
+      const b = d.data();
+      return cell('li', `${b.targetDate}: ${b.name} (${b.phone}) - ${b.details}`);
+    }));
+  }, failed);
+}
+
+function showOrders() {
+  document.getElementById('ordersList').replaceChildren(...orders.map((o) => {
+    const li = cell('li', `${o.date}: ${o.name} (${o.phone}) ordered ${o.item}, ${naira(o.price)} | Address: ${o.address} | Ref: ${o.paymentRef}`);
+    const button = cell('button', ledgerIds.has(o.id) ? "In ledger" : "I checked Paystack: add to ledger");
+    button.disabled = ledgerIds.has(o.id);
+    button.onclick = () => setDoc(doc(db, "ledger", o.id), {
+      type: "income",
+      desc: `Order: ${o.item} (${o.name})`,
+      amount: o.price
+    }).catch((err) => alert(err.message));
+    li.append(button);
+    return li;
+  }));
 }

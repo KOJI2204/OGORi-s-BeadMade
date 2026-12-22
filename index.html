@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ogori's BeadMade | Handcrafted Beadwork</title>
   <meta name="description" content="Ogori's BeadMade — handcrafted beadwork, custom bracelets, waist beads, and bookings.">
+  <link rel="canonical" href="https://ogoris-beadmade.netlify.app/">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -79,7 +80,7 @@
         <p class="status available"><strong>Status:</strong> Available</p>
         <p class="stock"><strong>Remaining:</strong> 8</p>
         <label>Quantity:</label>
-        <input type="number" class="select-qty" min="0" max="4" value="0">
+        <input type="number" class="select-qty" min="0" max="8" value="0">
       </div> 
 
     </div>
@@ -87,20 +88,6 @@
     <div class="summary-box">
       <button type="button" onclick="finishBeadSelection()">Finish</button>
       <p id="beadCalcOutput">Choose quantities above and press <strong>Finish</strong> to calculate your order.</p>
-    </div>
-
-    <!-- Order Form -->
-    <div class="form-box">
-      <h3>Complete Your Order</h3>
-      <form id="orderForm">
-        <input type="text" id="custName" placeholder="Your Full Name" required>
-        <input type="email" id="custEmail" placeholder="Your Email Address" required>
-        <input type="tel" id="custPhone" placeholder="WhatsApp Number" required>
-        <input type="text" id="orderItem" placeholder="Selected Item(s)" readonly required>
-        <input type="number" id="orderPrice" placeholder="Total Price (₦)" readonly required>
-        <textarea id="custAddress" placeholder="Delivery Address" required></textarea>
-        <button type="submit">Pay & Place Order</button>
-      </form>
     </div>
   </section>
 
@@ -183,6 +170,22 @@
     </div>
   </section>
 
+  <section id="order" class="container">
+    <!-- Order Form -->
+    <div class="form-box">
+      <h3>Complete Your Order</h3>
+      <form id="orderForm">
+        <input type="text" id="custName" placeholder="Your Full Name" required>
+        <input type="email" id="custEmail" placeholder="Your Email Address" required>
+        <input type="tel" id="custPhone" placeholder="WhatsApp Number" required>
+        <input type="text" id="orderItem" placeholder="Selected Item(s)" readonly required>
+        <input type="number" id="orderPrice" placeholder="Total Price (₦)" readonly required>
+        <textarea id="custAddress" placeholder="Delivery Address" required></textarea>
+        <button type="submit">Pay & Place Order</button>
+      </form>
+    </div>
+  </section>
+
   <!-- 4. GENERAL BOOKINGS -->
   <section id="book" class="container">
     <h2>Book Other Custom Pieces (Waist Beads, Bridal, Sets)</h2>
@@ -213,7 +216,7 @@
     };
 
     window.finishBeadSelection = function () {
-      const cards = document.querySelectorAll('.bead-select-card');
+      const cards = document.querySelectorAll('.bracelet-select-card');
       let total = 0;
       const items = [];
 
@@ -222,12 +225,10 @@
         const price = Number(card.dataset.price);
         const stock = Number(card.dataset.stock);
         const qtyInput = card.querySelector('.select-qty');
-        let qty = Number(qtyInput.value);
+        let qty = Math.max(0, Math.floor(Number(qtyInput.value) || 0));
 
-        if (qty > stock) {
-          qty = stock;
-          qtyInput.value = stock;
-        }
+        qty = Math.min(qty, stock);
+        qtyInput.value = qty;
 
         if (qty > 0 && stock > 0) {
           total += qty * price;
