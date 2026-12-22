@@ -114,7 +114,10 @@
     </div>
 
     <div class="summary-box">
-      <button type="button" class="btn-primary" onclick="finishBeadSelection()">Finish</button>
+      <div class="summary-actions">
+        <button type="button" class="btn-primary" onclick="finishBeadSelection()">Finish</button>
+        <button type="button" class="btn-secondary" onclick="clearBeadSelection()">Clear Selection</button>
+      </div>
       <p id="beadCalcOutput">Choose quantities above and press <strong>Finish</strong> to calculate your order.</p>
     </div>
   </section>
@@ -125,6 +128,7 @@
     <div class="form-box">
       <label for="braceletSize">1. Select Bracelet Size:</label>
       <select id="braceletSize" onchange="updateBraceletSummary()">
+        <option value="Small (6 inches)" data-fee="1000">Small (6 inches) — Base ₦1,000</option>
         <option value="Medium (7 inches)" data-fee="1500">Medium (7 inches) — Base ₦1,500</option>
         <option value="Large (8 inches)" data-fee="2000">Large (8 inches) — Base ₦2,000</option>
         <option value="Extra Large (9 inches)" data-fee="2500">Extra Large (9 inches) — Base ₦2,500</option>
@@ -251,6 +255,26 @@
       section.scrollIntoView({ behavior: 'smooth' });
     };
 
+    window.clearBeadSelection = function () {
+      const cards = document.querySelectorAll('.bracelet-select-card');
+      cards.forEach((card) => {
+        const qtyInput = card.querySelector('.select-qty');
+        if (qtyInput) {
+          qtyInput.value = 0;
+        }
+      });
+
+      const output = document.getElementById('beadCalcOutput');
+      if (output) {
+        output.innerHTML = "Selection cleared. Choose quantities above and press <strong>Finish</strong> to calculate your order.";
+      }
+
+      const itemField = document.getElementById('orderItem');
+      const priceField = document.getElementById('orderPrice');
+      if (itemField) itemField.value = '';
+      if (priceField) priceField.value = '';
+    };
+
     window.finishBeadSelection = function () {
       const cards = document.querySelectorAll('.bracelet-select-card');
       let total = 0;
@@ -258,31 +282,44 @@
 
       cards.forEach((card) => {
         const id = card.dataset.id;
-        const price = Number(card.dataset.price);
-        const stock = Number(card.dataset.stock);
+        const price = Math.max(0, Number(card.dataset.price) || 0);
+        const stock = Math.max(0, Math.floor(Number(card.dataset.stock) || 0));
         const qtyInput = card.querySelector('.select-qty');
-        let qty = Math.max(0, Math.floor(Number(qtyInput.value) || 0));
+        if (!qtyInput) return;
 
-        qty = Math.min(qty, stock);
+        let qty = Math.max(0, Math.floor(Number(qtyInput.value) || 0));
+        if (stock === 0) {
+          qty = 0;
+          qtyInput.disabled = true;
+        } else {
+          qty = Math.min(qty, stock);
+        }
         qtyInput.value = qty;
 
-        if (qty > 0 && stock > 0) {
+        if (qty > 0 && price > 0) {
           total += qty * price;
           items.push(`${qty}x ${id}`);
         }
       });
 
       const output = document.getElementById('beadCalcOutput');
-      if (items.length === 0) {
-        output.innerHTML = "Please select a quantity of at least 1 available bead before pressing <strong>Finish</strong>.";
+      const itemField = document.getElementById('orderItem');
+      const priceField = document.getElementById('orderPrice');
+
+      if (items.length === 0 || total <= 0) {
+        if (itemField) itemField.value = '';
+        if (priceField) priceField.value = '';
+        if (output) {
+          output.innerHTML = "Please select at least 1 available item with a valid price before pressing <strong>Finish</strong>.";
+        }
         return;
       }
 
       const summary = items.join(', ');
-      output.innerHTML = `<strong>Order Summary:</strong> ${summary}<br><strong>Total:</strong> ₦${total.toLocaleString()}`;
+      if (output) {
+        output.innerHTML = `<strong>Order Summary:</strong> ${summary}<br><strong>Total:</strong> ₦${total.toLocaleString()}`;
+      }
 
-      const itemField = document.getElementById('orderItem');
-      const priceField = document.getElementById('orderPrice');
       if (itemField) itemField.value = summary;
       if (priceField) priceField.value = total;
 
