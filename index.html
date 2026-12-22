@@ -252,7 +252,7 @@
     };
 
     window.finishBeadSelection = function () {
-      const cards = document.querySelectorAll('.bead-select-card');
+      const cards = document.querySelectorAll('.bracelet-select-card');
       let total = 0;
       const items = [];
 
@@ -281,9 +281,15 @@
       const summary = items.join(', ');
       output.innerHTML = `<strong>Order Summary:</strong> ${summary}<br><strong>Total:</strong> ₦${total.toLocaleString()}`;
 
-      document.getElementById('orderItem').value = summary;
-      document.getElementById('orderPrice').value = total;
-      document.getElementById('orderForm').scrollIntoView({ behavior: 'smooth' });
+      const itemField = document.getElementById('orderItem');
+      const priceField = document.getElementById('orderPrice');
+      if (itemField) itemField.value = summary;
+      if (priceField) priceField.value = total;
+
+      const orderTarget = document.getElementById('order') || document.getElementById('orderForm');
+      if (orderTarget) {
+        orderTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     };
   </script>
 
