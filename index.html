@@ -22,30 +22,36 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Ogori's BeadMade</h1>
-    <nav>
-      <a href="#ready-made">Ready-Made</a>
-      <a href="#customizer">Custom Bracelet</a>
-      <a href="#book">Bookings</a>
-      <a href="admin.html">Owner Login</a>
-    </nav>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="brand-title">Ogori's BeadMade</h1>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#ready-made">Ready-Made</a>
+        <a href="#bead-selection" onclick="openBeadSelectionFromNav(event)">Beads</a>
+        <a href="#customizer">Custom Bracelet</a>
+        <a href="#book">Bookings</a>
+        <a href="admin.html">Owner Login</a>
+      </nav>
+    </div>
   </header>
 
   <!-- 1. READY-MADE PIECES -->
   <section id="ready-made" class="container">
-    <h2>Ready-Made Pieces</h2>
-    <div class="card">
-      <p>Browse our available beads, check stock levels, and pick the quantities you want.</p>
-      <button type="button" onclick="toggleBeadSelection()">Select</button>
+    <h2 class="section-heading">Ready-Made Pieces</h2>
+    <div class="card ready-made-banner">
+      <p class="banner-copy">Browse our available beads, check stock levels, and pick the quantities you want.</p>
+      <button type="button" class="btn-primary" onclick="toggleBeadSelection()">Select</button>
     </div>
   </section>
 
   <!-- 2. BEAD SELECTION (HIDDEN UNTIL "SELECT" IS CLICKED) -->
   <section id="bead-selection" class="container" style="display: none;">
-    <h2>Select Beads</h2>
-    <div class="grid" id="readyMadeBeadsGrid">
+    <div class="section-header-row">
+      <h2 class="section-heading">Select Beads</h2>
+      <button type="button" class="btn-secondary" onclick="toggleBeadSelection()">Hide Beads</button>
+    </div>
 
+    <div class="grid" id="readyMadeBeadsGrid">
       <!-- Bead 1: Available -->
       <div class="card bead-select-card" data-id="Bead 1" data-price="1500" data-stock="12">
         <img src="images/coral-beads.jpg" alt="Bead 1" class="product-img">
@@ -67,7 +73,7 @@
       </div>
 
       <!-- Bead 3: Not Available (Out of Stock) -->
-      <div class="card bead-select-card" data-id="Bead 3" data-price="1200" data-stock="0">
+      <div class="card bead-select-card is-sold-out" data-id="Bead 3" data-price="1200" data-stock="0">
         <img src="images/crystal-beads.jpg" alt="Bead 3" class="product-img">
         <p class="price">₦1,200</p>
         <p class="status out-of-stock">Status: Not Available</p>
@@ -85,18 +91,17 @@
         <label for="qty-bead-4">Quantity:</label>
         <input id="qty-bead-4" type="number" class="select-qty" min="0" max="20" value="0">
       </div>
-
     </div>
 
     <div class="summary-box">
-      <button type="button" onclick="finishBeadSelection()">Finish</button>
+      <button type="button" class="btn-primary" onclick="finishBeadSelection()">Finish</button>
       <p id="beadCalcOutput">Choose quantities above and press <strong>Finish</strong> to calculate your order.</p>
     </div>
   </section>
 
   <!-- 3. CUSTOM BRACELET BUILDER -->
   <section id="customizer" class="container">
-    <h2>Design Your Custom Bracelet</h2>
+    <h2 class="section-heading">Design Your Custom Bracelet</h2>
     <div class="form-box">
       <label for="braceletSize">1. Select Bracelet Size:</label>
       <select id="braceletSize" onchange="updateBraceletSummary()">
@@ -105,7 +110,7 @@
         <option value="Extra Large (9 inches)" data-fee="2500">Extra Large (9 inches) — Base ₦2,500</option>
       </select>
 
-      <p><strong>2. Pick Bead Colors, Sizes &amp; Quantities:</strong></p>
+      <p class="step-label"><strong>2. Pick Bead Colors, Sizes &amp; Quantities:</strong></p>
       <div class="grid" id="beadCatalog">
         <div class="card bead-option" data-name="Red Coral Bead" data-price="150">
           <img src="images/coral-beads.jpg" alt="Red Coral Bead" class="bead-img">
@@ -168,7 +173,7 @@
         <p id="braceletSummaryText">Select at least 1 bead above to build your bracelet.</p>
         <p><strong>Total Beads:</strong> <span id="totalBeadCount">0</span></p>
         <p><strong>Estimated Total:</strong> ₦<span id="customBraceletTotal">0</span></p>
-        <button type="button" onclick="sendCustomBraceletToOrder()">Add Custom Bracelet to Order Form</button>
+        <button type="button" class="btn-primary" onclick="sendCustomBraceletToOrder()">Add Custom Bracelet to Order Form</button>
       </div>
     </div>
   </section>
@@ -184,20 +189,20 @@
         <input type="text" id="orderItem" placeholder="Selected Item(s)" readonly required>
         <input type="number" id="orderPrice" placeholder="Total Price (₦)" readonly required>
         <textarea id="custAddress" placeholder="Delivery Address" required></textarea>
-        <button type="submit">Pay &amp; Place Order</button>
+        <button type="submit" class="btn-primary">Pay &amp; Place Order</button>
       </form>
     </div>
   </section>
 
   <!-- 4. GENERAL BOOKINGS -->
   <section id="book" class="container">
-    <h2>Book Other Custom Pieces (Waist Beads, Bridal, Sets)</h2>
+    <h2 class="section-heading">Book Other Custom Pieces (Waist Beads, Bridal, Sets)</h2>
     <form id="bookingForm" class="form-box">
       <input type="text" id="bookName" placeholder="Your Name" required>
       <input type="tel" id="bookPhone" placeholder="WhatsApp Number" required>
       <input type="date" id="bookDate" required>
       <textarea id="bookDetails" placeholder="Describe colors, measurements, and event date" required></textarea>
-      <button type="submit">Request Booking</button>
+      <button type="submit" class="btn-primary">Request Booking</button>
     </form>
   </section>
 
@@ -216,6 +221,14 @@
       } else {
         section.style.display = 'none';
       }
+    };
+
+    window.openBeadSelectionFromNav = function (event) {
+      event.preventDefault();
+      const section = document.getElementById('bead-selection');
+      if (!section) return;
+      section.style.display = 'block';
+      section.scrollIntoView({ behavior: 'smooth' });
     };
 
     window.finishBeadSelection = function () {
