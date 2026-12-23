@@ -52,6 +52,10 @@
     </div>
 
     <div class="grid" id="readyMadeBeadsGrid">
+     <div class="filter-bar">
+  <button type="button" class="filter-btn active" onclick="filterBeads('all', this)">All Pieces</button>
+  <button type="button" class="filter-btn" onclick="filterBeads('available', this)">Available Only</button>
+</div>
       <!-- Bead 1: Available -->
       <div class="card bracelet-select-card" data-id="Bracelet 1" data-price="2000" data-stock="12">
         <img src="images/Ruby Ember.jpg.jpeg" alt="Bracelet 1" class="product-img">
@@ -328,6 +332,22 @@
         orderTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     };
+  window.filterBeads = function (mode, clickedBtn) {
+  const cards = document.querySelectorAll('.bracelet-select-card');
+  const buttons = document.querySelectorAll('.filter-btn');
+
+  buttons.forEach((btn) => btn.classList.remove('active'));
+  if (clickedBtn) clickedBtn.classList.add('active');
+
+  cards.forEach((card) => {
+    const stock = Number(card.dataset.stock) || 0;
+    if (mode === 'available' && stock === 0) {
+      card.style.display = 'none';
+    } else {
+      card.style.display = 'block';
+    }
+  });
+};
   </script>
 
   <script src="https://js.paystack.co/v2/inline.js"></script>

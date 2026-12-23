@@ -359,3 +359,31 @@ section[id] {
   width: auto;
   flex: 1 1 160px;
 }
+.filter-bar {
+  display: flex;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  width: auto;
+  padding: 0.55rem 1.1rem;
+  margin: 0;
+  background-color: var(--bg-summary);
+  color: var(--espresso);
+  border: 1px solid #d5c7bb;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.filter-btn:hover {
+  background-color: #eadfd5;
+}
+
+.filter-btn.active {
+  background-color: var(--espresso);
+  color: #ffffff;
+  border-color: var(--espresso);
+}
