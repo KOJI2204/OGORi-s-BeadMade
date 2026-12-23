@@ -546,3 +546,21 @@ section[id] {
   color: var(--badge-no-text);
   font-weight: 600;
 }
+
+.subsection-heading {
+  margin: 1.5rem 0 0.85rem;
+  color: var(--espresso);
+  font-size: 1.25rem;
+}
+
+.type-tag {
+  display: inline-block;
+  background-color: var(--bg-summary);
+  color: var(--espresso);
+  border: 1px solid #d5c7bb;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
