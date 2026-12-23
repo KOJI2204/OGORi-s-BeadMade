@@ -132,18 +132,26 @@
     <div class="form-box">
       <label for="braceletSize">1. Select Bracelet Size:</label>
       <select id="braceletSize" onchange="updateBraceletSummary()">
-        <option value="Small (6 inches)" data-fee="1000">Small (6 inches) — Base ₦1,000</option>
         <option value="Medium (7 inches)" data-fee="1500">Medium (7 inches) — Base ₦1,500</option>
         <option value="Large (8 inches)" data-fee="2000">Large (8 inches) — Base ₦2,000</option>
         <option value="Extra Large (9 inches)" data-fee="2500">Extra Large (9 inches) — Base ₦2,500</option>
       </select>
 
       <p class="step-label"><strong>2. Pick Bead Colors, Sizes &amp; Quantities:</strong></p>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" onclick="filterCustomBeads('all', this)">All Beads</button>
+        <button type="button" class="filter-btn" onclick="filterCustomBeads('available', this)">Available Only</button>
+      </div>
+
       <div class="grid" id="beadCatalog">
-        <div class="card bead-option" data-name="Red Coral Bead" data-price="150">
+        <!-- Red Coral Bead: Available -->
+        <div class="card bead-option" data-name="Red Coral Bead" data-price="150" data-stock="50">
           <img src="images/coral-beads.jpg" alt="Red Coral Bead" class="bead-img">
           <h4>Red Coral Bead</h4>
           <p class="price">₦150 / bead</p>
+          <p class="status available">Status: Available</p>
+          <p class="stock">Remaining: 50</p>
           <label for="size-coral">Bead Size:</label>
           <select id="size-coral" class="bead-size" onchange="updateBraceletSummary()">
             <option value="6mm">6mm (Small)</option>
@@ -154,10 +162,13 @@
           <input id="qty-coral" type="number" class="bead-qty" min="0" max="50" value="0" onchange="updateBraceletSummary()">
         </div>
 
-        <div class="card bead-option" data-name="Freshwater Pearl" data-price="200">
+        <!-- Freshwater Pearl: Available -->
+        <div class="card bead-option" data-name="Freshwater Pearl" data-price="200" data-stock="35">
           <img src="images/pearl-beads.jpg" alt="Freshwater Pearl" class="bead-img">
           <h4>Freshwater Pearl</h4>
           <p class="price">₦200 / bead</p>
+          <p class="status available">Status: Available</p>
+          <p class="stock">Remaining: 35</p>
           <label for="size-pearl">Bead Size:</label>
           <select id="size-pearl" class="bead-size" onchange="updateBraceletSummary()">
             <option value="6mm">6mm (Small)</option>
@@ -168,40 +179,49 @@
           <input id="qty-pearl" type="number" class="bead-qty" min="0" max="50" value="0" onchange="updateBraceletSummary()">
         </div>
 
-        <div class="card bead-option" data-name="Emerald Glass Crystal" data-price="120">
+        <!-- Emerald Glass Crystal: Out of Stock Example -->
+        <div class="card bead-option is-sold-out" data-name="Emerald Glass Crystal" data-price="120" data-stock="0">
           <img src="images/crystal-beads.jpg" alt="Emerald Glass Crystal" class="bead-img">
           <h4>Emerald Glass Crystal</h4>
           <p class="price">₦120 / bead</p>
+          <p class="status out-of-stock">Status: Not Available</p>
+          <p class="stock">Remaining: 0</p>
           <label for="size-crystal">Bead Size:</label>
-          <select id="size-crystal" class="bead-size" onchange="updateBraceletSummary()">
+          <select id="size-crystal" class="bead-size" onchange="updateBraceletSummary()" disabled>
             <option value="6mm">6mm (Small)</option>
             <option value="8mm" selected>8mm (Standard)</option>
             <option value="10mm">10mm (Chunky)</option>
           </select>
           <label for="qty-crystal">Number of Beads:</label>
-          <input id="qty-crystal" type="number" class="bead-qty" min="0" max="50" value="0" onchange="updateBraceletSummary()">
+          <input id="qty-crystal" type="number" class="bead-qty" min="0" max="0" value="0" onchange="updateBraceletSummary()" disabled>
         </div>
 
-        <div class="card bead-option" data-name="Gold Spacer Bead" data-price="100">
+        <!-- Gold Spacer Bead: Available -->
+        <div class="card bead-option" data-name="Gold Spacer Bead" data-price="100" data-stock="40">
           <img src="images/gold-spacer.jpg" alt="Gold Spacer Bead" class="bead-img">
           <h4>Gold Spacer Bead</h4>
           <p class="price">₦100 / bead</p>
+          <p class="status available">Status: Available</p>
+          <p class="stock">Remaining: 40</p>
           <label for="size-gold">Bead Size:</label>
           <select id="size-gold" class="bead-size" onchange="updateBraceletSummary()">
             <option value="4mm">4mm (Tiny Spacer)</option>
             <option value="6mm" selected>6mm (Standard)</option>
           </select>
           <label for="qty-gold">Number of Beads:</label>
-          <input id="qty-gold" type="number" class="bead-qty" min="0" max="50" value="0" onchange="updateBraceletSummary()">
+          <input id="qty-gold" type="number" class="bead-qty" min="0" max="40" value="0" onchange="updateBraceletSummary()">
         </div>
       </div>
 
       <div class="summary-box">
         <h4>Your Custom Bracelet Summary</h4>
-        <p id="braceletSummaryText">Select at least 1 bead above to build your bracelet.</p>
+        <p id="braceletSummaryText">Select at least 1 available bead above to build your bracelet.</p>
         <p><strong>Total Beads:</strong> <span id="totalBeadCount">0</span></p>
         <p><strong>Estimated Total:</strong> ₦<span id="customBraceletTotal">0</span></p>
-        <button type="button" class="btn-primary" onclick="sendCustomBraceletToOrder()">Add Custom Bracelet to Order Form</button>
+        <div class="summary-actions">
+          <button type="button" class="btn-primary" onclick="sendCustomBraceletToOrder()">Add Custom Bracelet to Order Form</button>
+          <button type="button" class="btn-secondary" onclick="clearCustomBracelet()">Clear Selection</button>
+        </div>
       </div>
     </div>
   </section>
@@ -348,6 +368,71 @@
     }
   });
 };
+  </script>
+  
+  <script>
+    window.filterCustomBeads = function (mode, clickedBtn) {
+      const cards = document.querySelectorAll('#beadCatalog .bead-option');
+      const buttons = document.querySelectorAll('#customizer .filter-btn');
+
+      buttons.forEach((btn) => btn.classList.remove('active'));
+      if (clickedBtn) clickedBtn.classList.add('active');
+
+      cards.forEach((card) => {
+        const stock = Math.max(0, Math.floor(Number(card.dataset.stock) || 0));
+        if (mode === 'available' && stock === 0) {
+          card.style.display = 'none';
+        } else {
+          card.style.display = 'block';
+        }
+      });
+    };
+
+    window.clearCustomBracelet = function () {
+      const beadCards = document.querySelectorAll('#beadCatalog .bead-option');
+      beadCards.forEach((card) => {
+        const qtyInput = card.querySelector('.bead-qty');
+        if (qtyInput) qtyInput.value = 0;
+      });
+
+      const totalEl = document.getElementById('totalBeadCount');
+      const priceEl = document.getElementById('customBraceletTotal');
+      const summaryEl = document.getElementById('braceletSummaryText');
+
+      if (totalEl) totalEl.innerText = '0';
+      if (priceEl) priceEl.innerText = '0';
+      if (summaryEl) {
+        summaryEl.innerText = 'Selection cleared. Select at least 1 available bead above to build your bracelet.';
+      }
+
+      if (typeof window.updateBraceletSummary === 'function') {
+        window.updateBraceletSummary();
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('#beadCatalog .bead-option').forEach((card) => {
+        const stock = Math.max(0, Math.floor(Number(card.dataset.stock) || 0));
+        const qtyInput = card.querySelector('.bead-qty');
+        const sizeSelect = card.querySelector('.bead-size');
+
+        if (qtyInput) {
+          qtyInput.max = stock;
+          if (stock === 0) {
+            qtyInput.value = 0;
+            qtyInput.disabled = true;
+          } else {
+            qtyInput.disabled = false;
+            const currentQty = Math.max(0, Math.floor(Number(qtyInput.value) || 0));
+            qtyInput.value = Math.min(currentQty, stock);
+          }
+        }
+
+        if (sizeSelect && stock === 0) {
+          sizeSelect.disabled = true;
+        }
+      });
+    });
   </script>
 
   <script src="https://js.paystack.co/v2/inline.js"></script>
