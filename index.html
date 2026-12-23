@@ -56,9 +56,9 @@
   <button type="button" class="filter-btn active" onclick="filterBeads('all', this)">All Pieces</button>
   <button type="button" class="filter-btn" onclick="filterBeads('available', this)">Available Only</button>
 </div>
-      <!-- Bead 1: Available -->
+      <!-- Bracelet 1: Available -->
       <div class="card bracelet-select-card" data-id="Bracelet 1" data-price="2000" data-stock="12">
-        <img src="images/Ruby Ember.jpg.jpeg" alt="Bracelet 1" class="product-img">
+        <img src="images/Ruby Ember.jpg.jpeg" alt="Ruby Ember beaded bracelet" class="product-img">
         <p class="price">₦2,000</p>
         <p class="status available">Status: Available</p>
         <p class="stock">Remaining: 12</p>
@@ -68,7 +68,7 @@
 
       <!-- Bead 2: Available -->
       <div class="card bracelet-select-card" data-id="Bracelet 2" data-price="2500" data-stock="5">
-        <img src="images/Blush Ribbon.jpeg" alt="Bracelet 2" class="product-img">
+        <img src="images/Blush Ribbon.jpeg" alt="Blush Ribbon beaded bracelet" class="product-img">
         <p class="price">₦2,500</p>
         <p class="status available">Status: Available</p>
         <p class="stock">Remaining: 5</p>
@@ -78,7 +78,7 @@
 
       <!-- Bead 3:Available -->
       <div class="card bracelet-select-card" data-id="Bracelet 3" data-price="1800" data-stock="0">
-        <img src="images/Amethyst angel.jpg.jpeg" alt="Bracelet 3" class="product-img">
+        <img src="images/Amethyst angel.jpg.jpeg" alt="Amethyst Angel beaded bracelet" class="product-img">
         <p class="price">₦1,800</p>
         <p class="status available">Status: Available</p>
         <p class="stock">Remaining: 2</p>
@@ -88,7 +88,7 @@
 
       <!-- Bead 4: Available -->
       <div class="card bracelet-select-card" data-id="Bracelet 4" data-price="2000" data-stock="20">
-        <img src="images/Pearl Mist.jpg.jpeg" alt="Bracelet 4" class="product-img">
+        <img src="images/Pearl Mist.jpg.jpeg" alt="Pearl Mist beaded bracelet" class="product-img">
         <p class="price">₦2,000</p>
         <p class="status available">Status: Available</p>
         <p class="stock">Remaining: 6</p>
@@ -98,7 +98,7 @@
 
       <!-- Bead 5: Available -->
       <div class="card bracelet-select-card" data-id="Bracelet 5" data-price="3200" data-stock="15">
-        <img src="images/Violet Frost.jpg.jpeg" alt="Bracelet 5" class="product-img">
+        <img src="images/Violet Frost.jpg.jpeg" alt="Violet Frost beaded bracelet" class="product-img">
         <p class="price">₦3,200</p>
         <p class="status available">Status: Available</p>
         <p class="stock">Remaining: 6</p>
@@ -108,7 +108,7 @@
 
       <!-- Bead 6: Available -->
       <div class="card bracelet-select-card" data-id="Bracelet 6" data-price="2800" data-stock="8">
-        <img src="images/Lagoon Flutter.jpg.jpeg" alt="Bracelet 6" class="product-img">
+        <img src="images/Lagoon Flutter.jpg.jpeg" alt="Lagoon Flutter beaded bracelet" class="product-img">
         <p class="price">₦2,800</p>
         <p class="status available">Status: Available</p>
         <p class="stock">Remaining: 8</p>
@@ -603,6 +603,124 @@
         window.updateBraceletSummary();
       }
     };
+
+    window.syncStockFromDataAttributes = function () {
+      document.querySelectorAll('.bracelet-select-card, #beadCatalog .bead-option').forEach((card) => {
+        const stock = Math.max(0, Math.floor(Number(card.dataset.stock) || 0));
+        const stockLabel = card.querySelector('.stock');
+        const statusLabel = card.querySelector('.status');
+        const qtyInput = card.querySelector('.select-qty, .bead-qty');
+        const sizeSelect = card.querySelector('.bead-size');
+
+        if (stockLabel) {
+          stockLabel.textContent = `Remaining: ${stock}`;
+        }
+
+        if (stock === 0) {
+          card.classList.add('is-sold-out');
+          if (statusLabel) {
+            statusLabel.textContent = 'Status: Not Available';
+            statusLabel.classList.remove('available');
+            statusLabel.classList.add('out-of-stock');
+          }
+          if (qtyInput) {
+            qtyInput.max = 0;
+            qtyInput.value = 0;
+            qtyInput.disabled = true;
+          }
+          if (sizeSelect) {
+            sizeSelect.disabled = true;
+          }
+        } else {
+          card.classList.remove('is-sold-out');
+          if (statusLabel) {
+            statusLabel.textContent = 'Status: Available';
+            statusLabel.classList.remove('out-of-stock');
+            statusLabel.classList.add('available');
+          }
+          if (qtyInput) {
+            qtyInput.max = stock;
+            qtyInput.disabled = false;
+            const currentQty = Math.max(0, Math.floor(Number(qtyInput.value) || 0));
+            qtyInput.value = Math.min(currentQty, stock);
+          }
+          if (sizeSelect) {
+            sizeSelect.disabled = false;
+          }
+        }
+      });
+    };
+
+    const originalFinishBeadSelection = window.finishBeadSelection;
+    window.finishBeadSelection = function () {
+      window.syncStockFromDataAttributes();
+      const cards = document.querySelectorAll('.bracelet-select-card');
+      let total = 0;
+      const items = [];
+
+      cards.forEach((card) => {
+        const id = card.dataset.id;
+        const price = Math.max(0, Number(card.dataset.price) || 0);
+        const stock = Math.max(0, Math.floor(Number(card.dataset.stock) || 0));
+        const qtyInput = card.querySelector('.select-qty');
+        if (!qtyInput) return;
+
+        let qty = Math.max(0, Math.floor(Number(qtyInput.value) || 0));
+        qty = Math.min(qty, stock);
+        qtyInput.value = qty;
+
+        if (qty > 0 && stock > 0 && price > 0) {
+          total += qty * price;
+          items.push(`${qty}x ${id}`);
+        }
+      });
+
+      const output = document.getElementById('beadCalcOutput');
+      const itemField = document.getElementById('orderItem');
+      const priceField = document.getElementById('orderPrice');
+
+      if (items.length === 0 || total <= 0) {
+        if (itemField) itemField.value = '';
+        if (priceField) priceField.value = '';
+        if (output) {
+          output.innerHTML = '<span class="feedback-warning">No items selected yet.</span> Choose a quantity of at least 1 available piece and press <strong>Finish</strong>.';
+        }
+        return;
+      }
+
+      if (typeof originalFinishBeadSelection === 'function') {
+        originalFinishBeadSelection();
+      }
+    };
+
+    window.sendCustomBraceletToOrder = function () {
+      window.syncStockFromDataAttributes();
+      if (typeof window.updateBraceletSummary === 'function') {
+        window.updateBraceletSummary();
+      }
+
+      const summaryEl = document.getElementById('braceletSummaryText');
+      if (!window.currentCustomDescription || !window.currentCustomPrice || window.currentCustomPrice <= 0) {
+        if (summaryEl) {
+          summaryEl.innerHTML = '<span class="feedback-warning">No custom beads selected yet.</span> Pick a bracelet size and at least 1 available bead before adding to your order.';
+        }
+        return;
+      }
+
+      const itemField = document.getElementById('orderItem');
+      const priceField = document.getElementById('orderPrice');
+      if (itemField) itemField.value = window.currentCustomDescription;
+      if (priceField) priceField.value = window.currentCustomPrice;
+
+      const orderTarget = document.getElementById('order') || document.getElementById('orderForm');
+      if (orderTarget) {
+        orderTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      window.syncStockFromDataAttributes();
+    });
  
  </script>
  
