@@ -87,6 +87,7 @@ if (orderForm) {
     const item = document.getElementById('orderItem').value.trim();
     const price = Number(document.getElementById('orderPrice').value);
     const address = document.getElementById('custAddress').value.trim();
+    const note = document.getElementById('orderNote').value.trim();
 
     if (!item || price <= 0) {
       alert("Please choose your beads before paying.");
@@ -102,7 +103,7 @@ if (orderForm) {
       onSuccess: async (transaction) => {
         try {
           await addDoc(collection(db, "orders"), {
-            name, email, phone, item, price, address,
+            name, email, phone, item, price, address, note,
             paymentRef: transaction.reference,
             status: "Awaiting check",
             date: new Date().toLocaleDateString()
@@ -232,10 +233,11 @@ function loadDashboardData() {
 
 function showOrders() {
   document.getElementById('ordersList').replaceChildren(...orders.map((o) => {
+    const noteText = o.note ? ` | Note: ${o.note}` : '';
     const li = cell('li', `${o.date}: ${o.name} (${o.phone}) ordered ${o.item}, ${naira(o.price)} | Address: ${o.address} | Ref: ${o.paymentRef}`);
     const button = cell('button', ledgerIds.has(o.id) ? "In ledger" : "I checked Paystack: add to ledger");
     button.disabled = ledgerIds.has(o.id);
-    button.onclick = () => setDoc(doc(db, "ledger", o.id), {
+    button.onclick = () => setDoc(doc(db, "ledger", o.id), {        
       type: "income",
       desc: `Order: ${o.item} (${o.name})`,
       amount: o.price

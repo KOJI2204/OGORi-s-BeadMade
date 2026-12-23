@@ -149,7 +149,7 @@
         <option value="Large (8 inches)" data-fee="2000">Large (8 inches) — Base ₦2,000</option>
         <option value="Extra Large (9 inches)" data-fee="2500">Extra Large (9 inches) — Base ₦2,500</option>
       </select>
-      
+
       <div class="sizing-guide">
         <p><strong>Sizing Guide:</strong></p>
         <ul>
@@ -268,6 +268,8 @@
         <input type="text" id="orderItem" placeholder="Selected Item(s)" readonly required>
         <input type="number" id="orderPrice" placeholder="Total Price (₦)" readonly required>
         <textarea id="custAddress" placeholder="Delivery Address" required></textarea>
+        <label for="orderNote">Gift or Delivery Note (Optional):</label>
+        <textarea id="orderNote" placeholder="e.g. Happy Birthday note, wrist adjustment, or landmark for delivery"></textarea>
         <button type="submit" class="btn-primary">Pay &amp; Place Order</button>
       </form>
     </div>
