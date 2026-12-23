@@ -175,6 +175,20 @@
           </ul>
         </div>
       </div>
+          <option value="Choker (16 inches)" data-fee="2000">Choker (16 inches) — Base ₦2,000</option>
+          <option value="Classic (18 inches)" data-fee="2500">Classic (18 inches) — Base ₦2,500</option>
+          <option value="Long (22 inches)" data-fee="3000">Long (22 inches) — Base ₦3,000</option>
+        </select>
+
+        <div class="sizing-guide">
+          <p><strong>Necklace Length Guide:</strong></p>
+          <ul>
+            <li><strong>Choker (16 inches):</strong> Sits close around the collarbone.</li>
+            <li><strong>Classic (18 inches):</strong> Standard everyday length resting slightly lower.</li>
+            <li><strong>Long (22 inches):</strong> Longer drape for layered or statement styling.</li>
+          </ul>
+        </div>
+      </div>
 
       <p class="step-label"><strong>3. Pick Bead Colors, Sizes &amp; Quantities:</strong></p>
 
@@ -665,6 +679,70 @@
       window.syncStockFromDataAttributes();
       window.switchCustomPieceType();
     });
+
+    window.applyCustomPreset = function (presetName) {
+      const pieceType = document.getElementById('customPieceType')?.value || 'bracelet';
+      const isNecklace = pieceType === 'necklace';
+
+      const presets = {
+        minimal: {
+          braceletSize: 'Medium (7 inches)',
+          necklaceLength: 'Classic (18 inches)',
+          items: {
+            'Gold Spacer Bead': { qty: 12, beadSize: '6mm' },
+            'Freshwater Pearl': { qty: 6, beadSize: '8mm' }
+          }
+        },
+        festive: {
+          braceletSize: 'Medium (7 inches)',
+          necklaceLength: 'Choker (16 inches)',
+          items: {
+            'Red Coral Bead': { qty: 14, beadSize: '8mm' },
+            'Gold Spacer Bead': { qty: 8, beadSize: '6mm' }
+          }
+        },
+        pearl: {
+          braceletSize: 'Large (8 inches)',
+          necklaceLength: 'Long (22 inches)',
+          items: {
+            'Freshwater Pearl': { qty: 18, beadSize: '8mm' },
+            'Gold Spacer Bead': { qty: 6, beadSize: '4mm' }
+          }
+        }
+      };
+
+      const chosen = presets[presetName];
+      if (!chosen) return;
+
+      const fitSelect = document.getElementById(isNecklace ? 'necklaceLength' : 'braceletSize');
+      const targetFit = isNecklace ? chosen.necklaceLength : chosen.braceletSize;
+      if (fitSelect && targetFit) {
+        fitSelect.value = targetFit;
+      }
+
+      document.querySelectorAll('#beadCatalog .bead-option').forEach((card) => {
+        const name = card.dataset.name;
+        const stock = Math.max(0, Math.floor(Number(card.dataset.stock) || 0));
+        const qtyInput = card.querySelector('.bead-qty');
+        const beadSizeSelect = card.querySelector('.bead-size');
+        if (!qtyInput) return;
+
+        const rule = chosen.items[name];
+        if (!rule || stock === 0) {
+          qtyInput.value = 0;
+          return;
+        }
+
+        qtyInput.value = Math.min(stock, Math.max(0, Math.floor(Number(rule.qty) || 0)));
+        if (beadSizeSelect && rule.beadSize) {
+          const hasOption = Array.from(beadSizeSelect.options).some((opt) => opt.value === rule.beadSize);
+          if (hasOption) beadSizeSelect.value = rule.beadSize;
+        }
+      });
+
+      window.updateCustomPieceSummary();
+    };
+    
   </script>
 
   <script src="https://js.paystack.co/v2/inline.js"></script>
