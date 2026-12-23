@@ -257,6 +257,176 @@
     </div>
   </section>
 
+  <!-- READY-MADE NECKLACES BANNER -->
+  <section id="ready-made-necklaces" class="container">
+    <h2 class="section-heading">Ready-Made Necklaces</h2>
+    <div class="card ready-made-banner">
+      <p class="banner-copy">Browse ready-made necklaces, check stock levels, and pick the quantities you want.</p>
+      <button type="button" class="btn-primary" onclick="toggleNecklaceSelection()">Select Necklaces</button>
+    </div>
+  </section>
+
+  <!-- READY-MADE NECKLACE SELECTION (HIDDEN UNTIL CLICKED) -->
+  <section id="necklace-selection" class="container" style="display: none;">
+    <div class="section-header-row">
+      <h2 class="section-heading">Select Ready-Made Necklaces</h2>
+      <button type="button" class="btn-secondary" onclick="toggleNecklaceSelection()">Hide Necklaces</button>
+    </div>
+
+    <div class="filter-bar">
+      <button type="button" class="filter-btn active" onclick="filterNecklaces('all', this)">All Necklaces</button>
+      <button type="button" class="filter-btn" onclick="filterNecklaces('available', this)">Available Only</button>
+    </div>
+
+    <div class="grid" id="readyMadeNecklacesGrid">
+      <div class="card necklace-select-card" data-id="Necklace 1" data-price="3500" data-stock="7">
+        <img src="images/coral-beads.jpg" alt="Coral beaded necklace" class="product-img">
+        <p class="price">₦3,500</p>
+        <p class="status available">Status: Available</p>
+        <p class="stock">Remaining: 7</p>
+        <label for="qty-necklace-1">Quantity:</label>
+        <input id="qty-necklace-1" type="number" class="select-qty" min="0" max="7" value="0">
+      </div>
+
+      <div class="card necklace-select-card" data-id="Necklace 2" data-price="4200" data-stock="4">
+        <img src="images/pearl-beads.jpg" alt="Pearl beaded necklace" class="product-img">
+        <p class="price">₦4,200</p>
+        <p class="status available">Status: Available</p>
+        <p class="stock">Remaining: 4</p>
+        <label for="qty-necklace-2">Quantity:</label>
+        <input id="qty-necklace-2" type="number" class="select-qty" min="0" max="4" value="0">
+      </div>
+
+      <div class="card necklace-select-card is-sold-out" data-id="Necklace 3" data-price="3800" data-stock="0">
+        <img src="images/crystal-beads.jpg" alt="Crystal beaded necklace" class="product-img">
+        <p class="price">₦3,800</p>
+        <p class="status out-of-stock">Status: Not Available</p>
+        <p class="stock">Remaining: 0</p>
+        <label for="qty-necklace-3">Quantity:</label>
+        <input id="qty-necklace-3" type="number" class="select-qty" min="0" max="0" value="0" disabled>
+      </div>
+    </div>
+
+    <div class="summary-box">
+      <div class="summary-actions">
+        <button type="button" class="btn-primary" onclick="finishNecklaceSelection()">Finish</button>
+        <button type="button" class="btn-secondary" onclick="clearNecklaceSelection()">Clear Selection</button>
+      </div>
+      <p id="necklaceCalcOutput">Choose quantities above and press <strong>Finish</strong> to calculate your order.</p>
+    </div>
+  </section>
+
+  <!-- CUSTOM NECKLACE BANNER -->
+  <section id="custom-necklace-banner" class="container">
+    <h2 class="section-heading">Custom Necklace</h2>
+    <div class="card ready-made-banner">
+      <p class="banner-copy">Choose a necklace length, pick bead styles and counts, and add your custom necklace to your order.</p>
+      <button type="button" class="btn-primary" onclick="toggleCustomNecklace()">Design Your Own Custom Necklace</button>
+    </div>
+  </section>
+
+  <!-- CUSTOM NECKLACE BUILDER (HIDDEN UNTIL CLICKED) -->
+  <section id="custom-necklace" class="container" style="display: none;">
+    <div class="section-header-row">
+      <h2 class="section-heading">Design Your Own Custom Necklace</h2>
+      <button type="button" class="btn-secondary" onclick="toggleCustomNecklace()">Hide Custom Necklace</button>
+    </div>
+
+    <div class="form-box">
+      <label for="necklaceLength">1. Select Necklace Length:</label>
+      <select id="necklaceLength" onchange="updateCustomNecklaceSummary()">
+        <option value="Choker (16 inches)" data-fee="2000">Choker (16 inches) — Base ₦2,000</option>
+        <option value="Classic (18 inches)" data-fee="2500">Classic (18 inches) — Base ₦2,500</option>
+        <option value="Long (22 inches)" data-fee="3000">Long (22 inches) — Base ₦3,000</option>
+      </select>
+
+      <p class="step-label"><strong>2. Pick Beads &amp; Quantities for Your Necklace:</strong></p>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" onclick="filterNecklaceBeads('all', this)">All Beads</button>
+        <button type="button" class="filter-btn" onclick="filterNecklaceBeads('available', this)">Available Only</button>
+      </div>
+
+      <div class="grid" id="necklaceBeadCatalog">
+        <div class="card necklace-bead-option" data-name="Red Coral Bead" data-price="150" data-stock="50">
+          <img src="images/coral-beads.jpg" alt="Red Coral bead" class="bead-img">
+          <h4>Red Coral Bead</h4>
+          <p class="price">₦150 / bead</p>
+          <p class="status available">Status: Available</p>
+          <p class="stock">Remaining: 50</p>
+          <label for="n-size-coral">Bead Size:</label>
+          <select id="n-size-coral" class="bead-size" onchange="updateCustomNecklaceSummary()">
+            <option value="6mm">6mm (Small)</option>
+            <option value="8mm" selected>8mm (Standard)</option>
+            <option value="10mm">10mm (Chunky)</option>
+          </select>
+          <label for="n-qty-coral">Number of Beads:</label>
+          <input id="n-qty-coral" type="number" class="bead-qty" min="0" max="50" value="0" onchange="updateCustomNecklaceSummary()">
+        </div>
+
+        <div class="card necklace-bead-option" data-name="Freshwater Pearl" data-price="200" data-stock="35">
+          <img src="images/pearl-beads.jpg" alt="Freshwater Pearl bead" class="bead-img">
+          <h4>Freshwater Pearl</h4>
+          <p class="price">₦200 / bead</p>
+          <p class="status available">Status: Available</p>
+          <p class="stock">Remaining: 35</p>
+          <label for="n-size-pearl">Bead Size:</label>
+          <select id="n-size-pearl" class="bead-size" onchange="updateCustomNecklaceSummary()">
+            <option value="6mm">6mm (Small)</option>
+            <option value="8mm" selected>8mm (Standard)</option>
+            <option value="10mm">10mm (Chunky)</option>
+          </select>
+          <label for="n-qty-pearl">Number of Beads:</label>
+          <input id="n-qty-pearl" type="number" class="bead-qty" min="0" max="35" value="0" onchange="updateCustomNecklaceSummary()">
+        </div>
+
+        <div class="card necklace-bead-option is-sold-out" data-name="Emerald Glass Crystal" data-price="120" data-stock="0">
+          <img src="images/crystal-beads.jpg" alt="Emerald Glass Crystal bead" class="bead-img">
+          <h4>Emerald Glass Crystal</h4>
+          <p class="price">₦120 / bead</p>
+          <p class="status out-of-stock">Status: Not Available</p>
+          <p class="stock">Remaining: 0</p>
+          <label for="n-size-crystal">Bead Size:</label>
+          <select id="n-size-crystal" class="bead-size" onchange="updateCustomNecklaceSummary()" disabled>
+            <option value="6mm">6mm (Small)</option>
+            <option value="8mm" selected>8mm (Standard)</option>
+            <option value="10mm">10mm (Chunky)</option>
+          </select>
+          <label for="n-qty-crystal">Number of Beads:</label>
+          <input id="n-qty-crystal" type="number" class="bead-qty" min="0" max="0" value="0" onchange="updateCustomNecklaceSummary()" disabled>
+        </div>
+
+        <div class="card necklace-bead-option" data-name="Gold Spacer Bead" data-price="100" data-stock="40">
+          <img src="images/gold-spacer.jpg" alt="Gold Spacer bead" class="bead-img">
+          <h4>Gold Spacer Bead</h4>
+          <p class="price">₦100 / bead</p>
+          <p class="status available">Status: Available</p>
+          <p class="stock">Remaining: 40</p>
+          <label for="n-size-gold">Bead Size:</label>
+          <select id="n-size-gold" class="bead-size" onchange="updateCustomNecklaceSummary()">
+            <option value="4mm">4mm (Tiny Spacer)</option>
+            <option value="6mm" selected>6mm (Standard)</option>
+          </select>
+          <label for="n-qty-gold">Number of Beads:</label>
+          <input id="n-qty-gold" type="number" class="bead-qty" min="0" max="40" value="0" onchange="updateCustomNecklaceSummary()">
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <h4>Your Custom Necklace Summary</h4>
+        <p id="necklaceSummaryText">Select at least 1 available bead above to build your necklace.</p>
+        <p><strong>Base Length Fee:</strong> ₦<span id="necklaceBaseFee">0</span></p>
+        <p><strong>Beads Subtotal:</strong> ₦<span id="necklaceBeadsSubtotal">0</span></p>
+        <p><strong>Total Beads:</strong> <span id="necklaceTotalBeadCount">0</span></p>
+        <p><strong>Estimated Total:</strong> ₦<span id="customNecklaceTotal">0</span></p>
+        <div class="summary-actions">
+          <button type="button" class="btn-primary" onclick="sendCustomNecklaceToOrder()">Add Custom Necklace to Order Form</button>
+          <button type="button" class="btn-secondary" onclick="clearCustomNecklace()">Clear Selection</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ORDER FORM -->
   <section id="order" class="container">
     <div class="form-box">
@@ -721,6 +891,205 @@
     document.addEventListener('DOMContentLoaded', () => {
       window.syncStockFromDataAttributes();
     });
+
+    window.toggleNecklaceSelection = function () {
+      const section = document.getElementById('necklace-selection');
+      if (!section) return;
+      const isHidden = section.style.display === 'none' || getComputedStyle(section).display === 'none';
+      if (isHidden) {
+        section.style.display = 'block';
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        section.style.display = 'none';
+      }
+    };
+
+    window.filterNecklaces = function (mode, clickedBtn) {
+      const cards = document.querySelectorAll('.necklace-select-card');
+      const buttons = document.querySelectorAll('#necklace-selection .filter-btn');
+      buttons.forEach((btn) => btn.classList.remove('active'));
+      if (clickedBtn) clickedBtn.classList.add('active');
+      cards.forEach((card) => {
+        const stock = Math.max(0, Math.floor(Number(card.dataset.stock) || 0));
+        card.style.display = (mode === 'available' && stock === 0) ? 'none' : 'block';
+      });
+    };
+
+    window.clearNecklaceSelection = function () {
+      document.querySelectorAll('.necklace-select-card .select-qty').forEach((input) => {
+        input.value = 0;
+      });
+      const output = document.getElementById('necklaceCalcOutput');
+      if (output) {
+        output.innerHTML = 'Selection cleared. Choose quantities above and press <strong>Finish</strong> to calculate your order.';
+      }
+    };
+
+    window.finishNecklaceSelection = function () {
+      if (typeof window.syncStockFromDataAttributes === 'function') {
+        window.syncStockFromDataAttributes();
+      }
+      const cards = document.querySelectorAll('.necklace-select-card');
+      let total = 0;
+      const items = [];
+
+      cards.forEach((card) => {
+        const id = card.dataset.id;
+        const price = Math.max(0, Number(card.dataset.price) || 0);
+        const stock = Math.max(0, Math.floor(Number(card.dataset.stock) || 0));
+        const qtyInput = card.querySelector('.select-qty');
+        if (!qtyInput) return;
+
+        let qty = Math.max(0, Math.floor(Number(qtyInput.value) || 0));
+        qty = Math.min(qty, stock);
+        qtyInput.value = qty;
+
+        if (qty > 0 && stock > 0 && price > 0) {
+          total += qty * price;
+          items.push(`${qty}x ${id}`);
+        }
+      });
+
+      const output = document.getElementById('necklaceCalcOutput');
+      if (items.length === 0 || total <= 0) {
+        if (output) {
+          output.innerHTML = '<span class="feedback-warning">No necklaces selected yet.</span> Choose at least 1 available necklace and press <strong>Finish</strong>.';
+        }
+        return;
+      }
+
+      const summary = items.join(', ');
+      if (output) {
+        output.innerHTML = `<strong>Order Summary:</strong> ${summary}<br><strong>Total:</strong> ₦${total.toLocaleString()}`;
+      }
+
+      const itemField = document.getElementById('orderItem');
+      const priceField = document.getElementById('orderPrice');
+      if (itemField) itemField.value = summary;
+      if (priceField) priceField.value = total;
+
+      const orderTarget = document.getElementById('order') || document.getElementById('orderForm');
+      if (orderTarget) {
+        orderTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    window.toggleCustomNecklace = function () {
+      const section = document.getElementById('custom-necklace');
+      if (!section) return;
+      const isHidden = section.style.display === 'none' || getComputedStyle(section).display === 'none';
+      if (isHidden) {
+        section.style.display = 'block';
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        section.style.display = 'none';
+      }
+    };
+
+    window.filterNecklaceBeads = function (mode, clickedBtn) {
+      const cards = document.querySelectorAll('#necklaceBeadCatalog .necklace-bead-option');
+      const buttons = document.querySelectorAll('#custom-necklace .filter-btn');
+      buttons.forEach((btn) => btn.classList.remove('active'));
+      if (clickedBtn) clickedBtn.classList.add('active');
+      cards.forEach((card) => {
+        const stock = Math.max(0, Math.floor(Number(card.dataset.stock) || 0));
+        card.style.display = (mode === 'available' && stock === 0) ? 'none' : 'block';
+      });
+    };
+
+    window.updateCustomNecklaceSummary = function () {
+      const lengthSelect = document.getElementById('necklaceLength');
+      if (!lengthSelect) return;
+
+      const necklaceLength = lengthSelect.value;
+      const baseFee = Number(lengthSelect.selectedOptions[0]?.dataset.fee) || 0;
+      const beadCards = document.querySelectorAll('#necklaceBeadCatalog .necklace-bead-option');
+
+      let totalBeads = 0;
+      let beadsCost = 0;
+      const chosenDetails = [];
+
+      beadCards.forEach((card) => {
+        const name = card.dataset.name;
+        const unitPrice = Number(card.dataset.price) || 0;
+        const stock = Math.max(0, Math.floor(Number(card.dataset.stock) || 0));
+        const beadSize = card.querySelector('.bead-size')?.value || '';
+        const qtyInput = card.querySelector('.bead-qty');
+        if (!qtyInput) return;
+
+        let qty = Math.max(0, Math.floor(Number(qtyInput.value) || 0));
+        qty = Math.min(qty, stock);
+        qtyInput.value = qty;
+
+        if (qty > 0 && stock > 0) {
+          totalBeads += qty;
+          beadsCost += qty * unitPrice;
+          chosenDetails.push(`${qty}x ${name} (${beadSize})`);
+        }
+      });
+
+      const countEl = document.getElementById('necklaceTotalBeadCount');
+      const baseEl = document.getElementById('necklaceBaseFee');
+      const subEl = document.getElementById('necklaceBeadsSubtotal');
+      const totalEl = document.getElementById('customNecklaceTotal');
+      const summaryEl = document.getElementById('necklaceSummaryText');
+
+      if (countEl) countEl.innerText = totalBeads;
+
+      if (totalBeads === 0) {
+        window.currentCustomNecklaceDescription = '';
+        window.currentCustomNecklacePrice = 0;
+        if (baseEl) baseEl.innerText = '0';
+        if (subEl) subEl.innerText = '0';
+        if (totalEl) totalEl.innerText = '0';
+        if (summaryEl) {
+          summaryEl.innerText = 'Select at least 1 available bead above to build your necklace.';
+        }
+      } else {
+        const grandTotal = baseFee + beadsCost;
+        window.currentCustomNecklacePrice = grandTotal;
+        window.currentCustomNecklaceDescription = `Custom Necklace [${necklaceLength}]: ${chosenDetails.join(', ')}`;
+        if (baseEl) baseEl.innerText = baseFee.toLocaleString();
+        if (subEl) subEl.innerText = beadsCost.toLocaleString();
+        if (totalEl) totalEl.innerText = grandTotal.toLocaleString();
+        if (summaryEl) summaryEl.innerText = window.currentCustomNecklaceDescription;
+      }
+    };
+
+    window.clearCustomNecklace = function () {
+      document.querySelectorAll('.bracelet-select-card, .necklace-select-card, #beadCatalog .bead-option, #necklaceBeadCatalog .necklace-bead-option').forEach((card) => {
+        const input = card.querySelector('input[type="number"]');
+        if (input) {
+          input.value = 0;
+        }
+      });
+      window.updateCustomNecklaceSummary();
+    };
+
+    window.sendCustomNecklaceToOrder = function () {
+      if (typeof window.syncStockFromDataAttributes === 'function') {
+        window.syncStockFromDataAttributes();
+      }
+      window.updateCustomNecklaceSummary();
+
+      const summaryEl = document.getElementById('necklaceSummaryText');
+      if (!window.currentCustomNecklaceDescription || !window.currentCustomNecklacePrice || window.currentCustomNecklacePrice <= 0) {
+        if (summaryEl) {
+          summaryEl.innerHTML = '<span class="feedback-warning">No custom necklace beads selected yet.</span> Pick a necklace length and at least 1 available bead before adding to your order.';
+        }
+        return;
+      }
+
+      const itemField = document.getElementById('orderItem');
+      const priceField = document.getElementById('orderPrice');
+      if (itemField) itemField.value = window.currentCustomNecklaceDescription;
+      if (priceField) priceField.value = window.currentCustomNecklacePrice;
+
+      const orderTarget = document.getElementById('order') || document.getElementById('orderForm');
+      if (orderTarget) {
+        orderTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
  
  </script>
  
