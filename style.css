@@ -359,7 +359,7 @@ section[id] {
   width: auto;
   flex: 1 1 160px;
 }
-.filter-bar {
+.preset-bar {
   display: flex;
   gap: 0.65rem;
   margin-bottom: 1.25rem;
@@ -385,5 +385,36 @@ section[id] {
 .filter-btn.active {
   background-color: var(--espresso);
   color: #ffffff;
+  border-color: var(--espresso);
+}
+
+.preset-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.preset-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-right: 0.25rem;
+}
+
+.preset-btn {
+  width: auto;
+  padding: 0.5rem 0.95rem;
+  margin: 0;
+  background-color: #ffffff;
+  color: var(--espresso);
+  border: 1px solid #d5c7bb;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.preset-btn:hover {
+  background-color: var(--bg-summary);
   border-color: var(--espresso);
 }

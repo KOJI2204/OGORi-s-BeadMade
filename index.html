@@ -151,6 +151,13 @@
       </select>
 
       <p class="step-label"><strong>2. Pick Bead Colors, Sizes &amp; Quantities:</strong></p>
+      
+      <div class="preset-bar">
+        <span class="preset-label"><strong>Quick Presets:</strong></span>
+        <button type="button" class="preset-btn" onclick="applyBraceletPreset('minimal')">Everyday Minimal</button>
+        <button type="button" class="preset-btn" onclick="applyBraceletPreset('festive')">Coral &amp; Gold</button>
+        <button type="button" class="preset-btn" onclick="applyBraceletPreset('pearl')">Classic Pearl</button>
+      </div>
 
       <div class="filter-bar">
         <button type="button" class="filter-btn active" onclick="filterCustomBeads('all', this)">All Beads</button>
@@ -503,7 +510,68 @@
       });
       window.updateBraceletSummary();
     };
-  </script>
+    
+    window.applyBraceletPreset = function (presetName) {
+      const presets = {
+        minimal: {
+          size: "Medium (7 inches)",
+          items: {
+            "Gold Spacer Bead": { qty: 12, beadSize: "6mm" },
+            "Freshwater Pearl": { qty: 6, beadSize: "8mm" }
+          }
+        },
+        festive: {
+          size: "Medium (7 inches)",
+          items: {
+            "Red Coral Bead": { qty: 14, beadSize: "8mm" },
+            "Gold Spacer Bead": { qty: 8, beadSize: "6mm" }
+          }
+        },
+        pearl: {
+          size: "Large (8 inches)",
+          items: {
+            "Freshwater Pearl": { qty: 18, beadSize: "8mm" },
+            "Gold Spacer Bead": { qty: 6, beadSize: "4mm" }
+          }
+        }
+      };
+
+      const chosen = presets[presetName];
+      if (!chosen) return;
+
+      const sizeSelect = document.getElementById("braceletSize");
+      if (sizeSelect && chosen.size) {
+        sizeSelect.value = chosen.size;
+      }
+
+      document.querySelectorAll("#beadCatalog .bead-option").forEach((card) => {
+        const name = card.dataset.name;
+        const stock = Math.max(0, Math.floor(Number(card.dataset.stock) || 0));
+        const qtyInput = card.querySelector(".bead-qty");
+        const beadSizeSelect = card.querySelector(".bead-size");
+        if (!qtyInput) return;
+
+        const rule = chosen.items[name];
+        if (!rule || stock === 0) {
+          qtyInput.value = 0;
+          return;
+        }
+
+        const clampedQty = Math.min(stock, Math.max(0, Math.floor(Number(rule.qty) || 0)));
+        qtyInput.value = clampedQty;
+
+        if (beadSizeSelect && rule.beadSize) {
+          const hasOption = Array.from(beadSizeSelect.options).some((opt) => opt.value === rule.beadSize);
+          if (hasOption) beadSizeSelect.value = rule.beadSize;
+        }
+      });
+
+      if (typeof window.updateBraceletSummary === "function") {
+        window.updateBraceletSummary();
+      }
+    };
+ 
+ </script>
  
   <script src="https://js.paystack.co/v2/inline.js"></script>
   <script type="module" src="app.js"></script>
