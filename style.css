@@ -418,3 +418,27 @@ section[id] {
   background-color: var(--bg-summary);
   border-color: var(--espresso);
 }
+
+.sizing-guide {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  margin: 0.5rem 0 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.sizing-guide p {
+  margin: 0 0 0.35rem;
+  color: var(--text-main);
+}
+
+.sizing-guide ul {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.sizing-guide li {
+  margin-bottom: 0.25rem;
+}
