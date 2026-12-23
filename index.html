@@ -126,9 +126,22 @@
     </div>
   </section>
 
-  <!-- 3. CUSTOM BRACELET BUILDER -->
-  <section id="customizer" class="container">
-    <h2 class="section-heading">Design Your Custom Bracelet</h2>
+  <!-- 3. CUSTOM BRACELET BANNER (ALWAYS VISIBLE) -->
+  <section id="customizer-banner" class="container">
+    <h2 class="section-heading">Custom Bracelet</h2>
+    <div class="card ready-made-banner">
+      <p class="banner-copy">Pick your bracelet size, bead colors, sizes, and quantities to design your own piece.</p>
+      <button type="button" class="btn-primary" onclick="toggleCustomizer()">Design Your Custom Bracelet</button>
+    </div>
+  </section>
+
+  <!-- 4. CUSTOM BRACELET BUILDER (HIDDEN UNTIL BUTTON IS CLICKED) -->
+  <section id="customizer" class="container" style="display: none;">
+    <div class="section-header-row">
+      <h2 class="section-heading">Design Your Custom Bracelet</h2>
+      <button type="button" class="btn-secondary" onclick="toggleCustomizer()">Hide Customizer</button>
+    </div>
+
     <div class="form-box">
       <label for="braceletSize">1. Select Bracelet Size:</label>
       <select id="braceletSize" onchange="updateBraceletSummary()">
@@ -176,7 +189,7 @@
             <option value="10mm">10mm (Chunky)</option>
           </select>
           <label for="qty-pearl">Number of Beads:</label>
-          <input id="qty-pearl" type="number" class="bead-qty" min="0" max="50" value="0" onchange="updateBraceletSummary()">
+          <input id="qty-pearl" type="number" class="bead-qty" min="0" max="35" value="0" onchange="updateBraceletSummary()">
         </div>
 
         <!-- Emerald Glass Crystal: Out of Stock Example -->
@@ -216,6 +229,8 @@
       <div class="summary-box">
         <h4>Your Custom Bracelet Summary</h4>
         <p id="braceletSummaryText">Select at least 1 available bead above to build your bracelet.</p>
+        <p><strong>Base Size Fee:</strong> ₦<span id="baseSizeFee">0</span></p>
+        <p><strong>Beads Subtotal:</strong> ₦<span id="beadsSubtotal">0</span></p>
         <p><strong>Total Beads:</strong> <span id="totalBeadCount">0</span></p>
         <p><strong>Estimated Total:</strong> ₦<span id="customBraceletTotal">0</span></p>
         <div class="summary-actions">
@@ -371,6 +386,100 @@
   </script>
   
   <script>
+    window.toggleCustomizer = function () {
+      const section = document.getElementById('customizer');
+      if (!section) return;
+
+      const isHidden =
+        section.style.display === 'none' ||
+        getComputedStyle(section).display === 'none';
+
+      if (isHidden) {
+        section.style.display = 'block';
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        section.style.display = 'none';
+      }
+    };
+
+    window.openCustomizerFromNav = function (event) {
+      event.preventDefault();
+      const section = document.getElementById('customizer');
+      if (!section) return;
+      section.style.display = 'block';
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    window.updateBraceletSummary = function () {
+      const sizeSelect = document.getElementById('braceletSize');
+      if (!sizeSelect) return;
+
+      const braceletSize = sizeSelect.value;
+      const baseFee = Number(sizeSelect.selectedOptions[0].dataset.fee) || 0;
+      const beadCards = document.querySelectorAll('#beadCatalog .bead-option');
+
+      let totalBeads = 0;
+      let beadsCost = 0;
+      const chosenDetails = [];
+
+      beadCards.forEach((card) => {
+        const name = card.dataset.name;
+        const unitPrice = Number(card.dataset.price) || 0;
+        const stock = Math.max(0, Math.floor(Number(card.dataset.stock) || 0));
+        const beadSize = card.querySelector('.bead-size')?.value || '';
+        const box = card.querySelector('.bead-qty');
+        if (!box) return;
+
+        let qty = Math.max(0, Math.floor(Number(box.value) || 0));
+        qty = Math.min(qty, stock);
+        box.value = qty;
+
+        if (qty > 0 && stock > 0) {
+          totalBeads += qty;
+          beadsCost += qty * unitPrice;
+          chosenDetails.push(`${qty}x ${name} (${beadSize})`);
+        }
+      });
+
+      const totalCountEl = document.getElementById('totalBeadCount');
+      const baseFeeEl = document.getElementById('baseSizeFee');
+      const subtotalEl = document.getElementById('beadsSubtotal');
+      const summaryEl = document.getElementById('braceletSummaryText');
+      const totalEl = document.getElementById('customBraceletTotal');
+
+      if (totalCountEl) totalCountEl.innerText = totalBeads;
+
+      if (totalBeads === 0) {
+        window.currentCustomDescription = '';
+        window.currentCustomPrice = 0;
+        if (baseFeeEl) baseFeeEl.innerText = '0';
+        if (subtotalEl) subtotalEl.innerText = '0';
+        if (totalEl) totalEl.innerText = '0';
+        if (summaryEl) {
+          summaryEl.innerText = 'Select at least 1 available bead above to build your bracelet.';
+        }
+      } else {
+        const grandTotal = baseFee + beadsCost;
+        window.currentCustomPrice = grandTotal;
+        window.currentCustomDescription = `Custom Bracelet [${braceletSize}]: ${chosenDetails.join(', ')}`;
+        if (baseFeeEl) baseFeeEl.innerText = baseFee.toLocaleString();
+        if (subtotalEl) subtotalEl.innerText = beadsCost.toLocaleString();
+        if (totalEl) totalEl.innerText = grandTotal.toLocaleString();
+        if (summaryEl) summaryEl.innerText = window.currentCustomDescription;
+      }
+    };
+
+    window.sendCustomBraceletToOrder = function () {
+      if (!window.currentCustomDescription || !window.currentCustomPrice) {
+        alert('Please enter the number of beads for at least one available bead type first.');
+        return;
+      }
+      document.getElementById('orderItem').value = window.currentCustomDescription;
+      document.getElementById('orderPrice').value = window.currentCustomPrice;
+      const orderTarget = document.getElementById('order') || document.getElementById('orderForm');
+      if (orderTarget) orderTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
     window.filterCustomBeads = function (mode, clickedBtn) {
       const cards = document.querySelectorAll('#beadCatalog .bead-option');
       const buttons = document.querySelectorAll('#customizer .filter-btn');
@@ -389,52 +498,13 @@
     };
 
     window.clearCustomBracelet = function () {
-      const beadCards = document.querySelectorAll('#beadCatalog .bead-option');
-      beadCards.forEach((card) => {
-        const qtyInput = card.querySelector('.bead-qty');
-        if (qtyInput) qtyInput.value = 0;
+      document.querySelectorAll('#beadCatalog .bead-option .bead-qty').forEach((input) => {
+        input.value = 0;
       });
-
-      const totalEl = document.getElementById('totalBeadCount');
-      const priceEl = document.getElementById('customBraceletTotal');
-      const summaryEl = document.getElementById('braceletSummaryText');
-
-      if (totalEl) totalEl.innerText = '0';
-      if (priceEl) priceEl.innerText = '0';
-      if (summaryEl) {
-        summaryEl.innerText = 'Selection cleared. Select at least 1 available bead above to build your bracelet.';
-      }
-
-      if (typeof window.updateBraceletSummary === 'function') {
-        window.updateBraceletSummary();
-      }
+      window.updateBraceletSummary();
     };
-
-    document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('#beadCatalog .bead-option').forEach((card) => {
-        const stock = Math.max(0, Math.floor(Number(card.dataset.stock) || 0));
-        const qtyInput = card.querySelector('.bead-qty');
-        const sizeSelect = card.querySelector('.bead-size');
-
-        if (qtyInput) {
-          qtyInput.max = stock;
-          if (stock === 0) {
-            qtyInput.value = 0;
-            qtyInput.disabled = true;
-          } else {
-            qtyInput.disabled = false;
-            const currentQty = Math.max(0, Math.floor(Number(qtyInput.value) || 0));
-            qtyInput.value = Math.min(currentQty, stock);
-          }
-        }
-
-        if (sizeSelect && stock === 0) {
-          sizeSelect.disabled = true;
-        }
-      });
-    });
   </script>
-
+ 
   <script src="https://js.paystack.co/v2/inline.js"></script>
   <script type="module" src="app.js"></script>
 </body>
