@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ogori's BeadMade | Handmade Bracelets and Waist Beads in Nigeria</title>
-  <meta name="description" content="Handmade bracelets, custom beadwork, waist beads and bridal sets. See prices and order from Ogori's BeadMade.">
+  <title>Ogori's BeadMade | Handmade Bracelets and Necklaces in Nigeria</title>
+  <meta name="description" content="Handmade bracelets, custom beadwork, and necklaces. See prices and order from Ogori's BeadMade.">
   <link rel="canonical" href="https://ogoris-beadmade.netlify.app/">
   <meta property="og:title" content="Ogori's BeadMade">
   <meta property="og:description" content="Handmade and custom beadwork.">
@@ -16,7 +16,7 @@
       "@type": "Store",
       "name": "Ogori's BeadMade",
       "url": "https://ogoris-beadmade.netlify.app/",
-      "description": "Handcrafted bracelets, waist beads and custom beadwork."
+      "description": "Handcrafted bracelets, necklaces and custom beadwork."
     }
   </script>
   <link rel="stylesheet" href="style.css">
@@ -39,7 +39,7 @@
   <section id="ready-made" class="container">
     <h2 class="section-heading">Ready-Made Pieces</h2>
     <div class="card ready-made-banner">
-      <p class="banner-copy">Browse ready-made bracelets and ready-made necklaces together, filter by availability or type, and pick quantities.</p>
+      <p class="banner-copy">Browse ready-made bracelets and necklaces together, filter by availability or type, and pick quantities to your liking.</p>
       <button type="button" class="btn-primary" onclick="toggleReadyMadeSection()">Browse Ready-Made Pieces</button>
     </div>
   </section>
@@ -54,6 +54,7 @@
     <div class="filter-bar">
       <button type="button" class="filter-btn active" onclick="filterReadyMade('all', this)">All Pieces</button>
       <button type="button" class="filter-btn" onclick="filterReadyMade('available', this)">Available Only</button>
+       <button type="button" class="filter-btn" onclick="filterReadyMade('unavailable', this)">Non-Available Only</button>
       <button type="button" class="filter-btn" onclick="filterReadyMade('bracelet', this)">Bracelets</button>
       <button type="button" class="filter-btn" onclick="filterReadyMade('necklace', this)">Necklaces</button>
     </div>
@@ -81,7 +82,52 @@
         <label for="qty-bracelet-2">Quantity:</label>
         <input id="qty-bracelet-2" type="number" class="select-qty" min="0" max="8" value="0">
       </div>
-    </div>
+
+<div class="card bracelet-select-card ready-item-card" data-category="bracelet" data-id="Bracelet 3" data-price="1500" data-stock="8">
+        <span class="type-tag">Ready-Made Bracelet</span>
+        <img src="images/Ocean Star.jpg.jpeg" alt="Ocean Star beaded bracelet" class="product-img">
+        <h4>Ocean Star</h4>
+        <p class="price">₦1,500</p>
+        <p class="status available">Status: Available</p>
+        <p class="stock">Remaining: 5</p>
+        <label for="qty-bracelet-3">Quantity:</label>
+        <input id="qty-bracelet-3" type="number" class="select-qty" min="0" max="5" value="0">
+      </div>
+
+<div class="card bracelet-select-card ready-item-card is-sold-out" data-category="bracelet" data-id="Bracelet 4" data-price="3000" data-stock="0">
+        <span class="type-tag">Ready-Made Bracelet</span>
+        <img src="images/Violet Frost.jpg.jpeg" alt="Violet Frost beaded bracelet" class="product-img">
+        <h4>Violet Frost</h4>
+        <p class="price">₦3,000</p>
+        <p class="status unavailable">Status: Unavailable</p>
+        <p class="stock">Remaining: 0</p>
+        <label for="qty-bracelet-4">Quantity:</label>
+        <input id="qty-bracelet-4" type="number" class="select-qty" min="0" max="0 " value="0">
+      </div>
+
+      <div class="card bracelet-select-card ready-item-card" data-category="bracelet" data-id="Bracelet 5" data-price="2500" data-stock="6">
+        <span class="type-tag">Ready-Made Bracelet</span>
+        <img src="images/Lagoon Flutter.jpg.jpeg" alt="Lagoon Flutter beaded bracelet" class="product-img">
+        <h4>Lagoon Flutter</h4>
+        <p class="price">₦2,500</p>
+        <p class="status available">Status: Available</p>
+        <p class="stock">Remaining: 6</p>
+        <label for="qty-bracelet-5">Quantity:</label>
+        <input id="qty-bracelet-5" type="number" class="select-qty" min="0" max="6" value="0">
+      </div>
+
+       <div class="card bracelet-select-card ready-item-card" data-category="bracelet" data-id="Bracelet 6" data-price="2500" data-stock="6">
+        <span class="type-tag">Ready-Made Bracelet</span>
+        <img src="images/Amethyst angel.jpg.jpeg" alt="Amethyst angel beaded bracelet" class="product-img">
+        <h4>Amethyst Angel</h4>
+        <p class="price">₦2,500</p>
+        <p class="status available">Status: Available</p>
+        <p class="stock">Remaining: 4</p>
+        <label for="qty-bracelet-6">Quantity:</label>
+        <input id="qty-bracelet-6" type="number" class="select-qty" min="0" max="4" value="0">
+      </div>
+
+      </div>
 
     <h3 class="subsection-heading">Ready-Made Necklaces</h3>
     <div class="grid" id="readyMadeNecklacesGrid">
