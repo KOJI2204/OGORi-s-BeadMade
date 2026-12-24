@@ -459,8 +459,10 @@
         const category = card.dataset.category;
         let show = true;
 
-        if (mode === 'available') {
+       if (mode === 'available') {
           show = stock > 0;
+        } else if (mode === 'unavailable') {
+          show = stock === 0;
         } else if (mode === 'bracelet' || mode === 'necklace') {
           show = category === mode;
         }
