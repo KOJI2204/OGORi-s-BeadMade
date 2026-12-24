@@ -351,13 +351,45 @@
   <!-- BOOKINGS -->
   <section id="book" class="container">
     <h2 class="section-heading">Book Other Custom Pieces (Waist Beads, Bridal, Sets)</h2>
-    <form id="bookingForm" class="form-box">
-      <input type="text" id="bookName" placeholder="Your Name" required>
-      <input type="tel" id="bookPhone" placeholder="WhatsApp Number" required>
-      <input type="date" id="bookDate" required>
-      <textarea id="bookDetails" placeholder="Describe colors, measurements, and event date" required></textarea>
-      <button type="submit" class="btn-primary">Request Booking</button>
-    </form>
+    <div class="form-box">
+      <p class="banner-copy">Tell us what custom piece you have in mind, how you would like to receive it, and the best ways to reach you.</p>
+      <form id="bookingForm">
+        <label for="bookCategory">Custom Piece Type:</label>
+        <select id="bookCategory" required>
+          <option value="Waist Beads">Waist Beads</option>
+          <option value="Bridal Set">Bridal Set</option>
+          <option value="Matching Bracelet &amp; Necklace Set">Matching Bracelet &amp; Necklace Set</option>
+          <option value="Other Custom Beadwork">Other Custom Beadwork</option>
+        </select>
+
+        <label for="bookName">Your Name:</label>
+        <input type="text" id="bookName" placeholder="Your Name" required>
+
+        <label for="bookPhone">Primary WhatsApp / Phone Number:</label>
+        <input type="tel" id="bookPhone" placeholder="e.g. 08012345678" required>
+
+        <label for="bookAltContact">Extra Contact / Connection (Optional):</label>
+        <input type="text" id="bookAltContact" placeholder="Instagram handle (e.g. @yourhandle), second phone, or email">
+
+        <label for="bookDeliveryMethod">Delivery / Handover Method:</label>
+        <select id="bookDeliveryMethod" required>
+          <option value="Dispatch / Courier Delivery">Dispatch / Courier Delivery</option>
+          <option value="Pickup (Arranged by Chat)">Pickup (Arranged by Chat)</option>
+          <option value="Event / Bridal Drop-off">Event / Bridal Drop-off</option>
+        </select>
+
+        <label for="bookDeliveryLocation">Delivery Area or Pickup Note:</label>
+        <input type="text" id="bookDeliveryLocation" placeholder="Area, landmark, or delivery notes" required>
+
+        <label for="bookDate">Target / Event Date:</label>
+        <input type="date" id="bookDate" required>
+
+        <label for="bookDetails">Design Details, Colors &amp; Measurements:</label>
+        <textarea id="bookDetails" placeholder="Describe bead colors, waist/wrist/neck measurements, and style notes" required></textarea>
+
+        <button type="submit" class="btn-primary">Request Booking</button>
+      </form>
+    </div>
   </section>
 
   <!-- FOOTER -->

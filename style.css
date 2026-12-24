@@ -604,3 +604,11 @@ section[id] {
     align-items: flex-start;
   }
 }
+
+#book .form-box .banner-copy {
+  margin-bottom: 1rem;
+}
+
+#book .form-box button[type="submit"] {
+  margin-top: 0.85rem;
+}

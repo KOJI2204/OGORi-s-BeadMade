@@ -132,8 +132,12 @@ if (bookingForm) {
     e.preventDefault();
     try {
       await addDoc(collection(db, "bookings"), {
+        category: document.getElementById('bookCategory').value,
         name: document.getElementById('bookName').value.trim(),
         phone: document.getElementById('bookPhone').value.trim(),
+        altContact: document.getElementById('bookAltContact').value.trim(),
+        deliveryMethod: document.getElementById('bookDeliveryMethod').value,
+        deliveryLocation: document.getElementById('bookDeliveryLocation').value.trim(),
         targetDate: document.getElementById('bookDate').value,
         details: document.getElementById('bookDetails').value.trim()
       });
@@ -201,22 +205,17 @@ function loadDashboardData() {
   listening = true;
   const failed = (err) => alert(`Could not load data: ${err.message}`);
 
-  onSnapshot(collection(db, "ledger"), (snapshot) => {
-    let income = 0, expense = 0;
-    ledgerIds = new Set(snapshot.docs.map((d) => d.id));
-    document.getElementById('ledgerTable').replaceChildren(...snapshot.docs.map((d) => {
-      const data = d.data();
-      if (data.type === 'income') income += data.amount;
-      else expense += data.amount;
-      const row = document.createElement('tr');
-      row.append(cell('td', String(data.type).toUpperCase()), cell('td', data.desc), cell('td', naira(data.amount)));
-      return row;
+onSnapshot(collection(db, "bookings"), (snapshot) => {
+    document.getElementById('bookingsList').replaceChildren(...snapshot.docs.map((d) => {
+      const b = d.data();
+      const categoryText = b.category ? `[${b.category}] ` : '';
+      const altText = b.altContact ? ` | Extra Contact: ${b.altContact}` : '';
+      const deliveryText = b.deliveryMethod
+        ? ` | Delivery: ${b.deliveryMethod}${b.deliveryLocation ? ` (${b.deliveryLocation})` : ''}`
+        : '';
+      return cell('li', `${b.targetDate}: ${categoryText}${b.name} (${b.phone}${altText})${deliveryText} - ${b.details}`);
     }));
-    document.getElementById('totalIncome').innerText = naira(income);
-    document.getElementById('totalExpense').innerText = naira(expense);
-    document.getElementById('netProfit').innerText = naira(income - expense);
-    showOrders();
-  }, failed);
+  }, failed);;
 
   onSnapshot(collection(db, "orders"), (snapshot) => {
     orders = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
